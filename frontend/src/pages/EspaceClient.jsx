@@ -160,12 +160,12 @@ function Historique({ client }) {
                   const active = c.numero === choisie
                   return (
                     <tr key={c.numero} className={active ? 'ligne-active' : undefined}>
-                      <th scope="row">{c.numero}</th>
-                      <td>{formatDateLongue(c.date_commande)}</td>
-                      <td className="a-droite">{c.nb_articles}</td>
+                      <th scope="row" className="tableau-commandes__numero">{c.numero}</th>
+                      <td className="tableau-commandes__date">{formatDateLongue(c.date_commande)}</td>
+                      <td className="a-droite tableau-commandes__articles" data-unite={`article${c.nb_articles > 1 ? 's' : ''}`}>{c.nb_articles}</td>
                       <td className="a-droite montant">{formatPrix(c.montant_total)}</td>
-                      <td><StatutBadge statut={c.statut} /></td>
-                      <td className="a-droite">
+                      <td className="tableau-commandes__statut"><StatutBadge statut={c.statut} /></td>
+                      <td className="a-droite tableau-commandes__action">
                         <button type="button" className="bouton-detail" aria-pressed={active} aria-label={`Voir le détail de la commande ${c.numero}`} onClick={() => voir(c.numero)}>
                           Voir le détail
                         </button>

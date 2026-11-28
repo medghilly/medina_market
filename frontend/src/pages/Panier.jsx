@@ -141,6 +141,11 @@ export default function Panier() {
 
         {panier.length === 0 ? (
           <div className="panier-vide">
+            <span aria-hidden="true" className="panier-vide__icone">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" /><circle cx="9.5" cy="20" r="1.3" /><circle cx="17.5" cy="20" r="1.3" />
+              </svg>
+            </span>
             <h2>Votre panier est vide</h2>
             <p>Découvrez les créations de nos artisans et boutiques.</p>
             <Link to="/" className="bouton bouton--primaire bouton--grand">Parcourir le catalogue</Link>
@@ -163,11 +168,16 @@ export default function Panier() {
                   <dt>Sous-total</dt><dd>{formatPrix(sousTotal)}</dd>
                   <dt>Livraison</dt><dd className={livraison ? '' : 'recap--gratuit'}>{livraison ? formatPrix(livraison) : 'Gratuite'}</dd>
                 </dl>
-                <p className="recap__aide">
-                  {livraison
-                    ? `Plus que ${formatPrix(SEUIL_LIVRAISON_GRATUITE - sousTotal)} pour profiter de la livraison gratuite.`
-                    : `Livraison offerte dès ${formatPrix(SEUIL_LIVRAISON_GRATUITE)} d’achats.`}
-                </p>
+                <div className="recap__livraison">
+                  <p className="recap__aide">
+                    {livraison
+                      ? `Plus que ${formatPrix(SEUIL_LIVRAISON_GRATUITE - sousTotal)} pour profiter de la livraison gratuite.`
+                      : `Livraison offerte dès ${formatPrix(SEUIL_LIVRAISON_GRATUITE)} d’achats.`}
+                  </p>
+                  <span aria-hidden="true" className="progression">
+                    <span style={{ width: `${Math.min(100, (sousTotal / SEUIL_LIVRAISON_GRATUITE) * 100)}%` }} />
+                  </span>
+                </div>
                 <div className="recap__total">
                   <span>Total</span>
                   <span>{formatPrix(sousTotal + livraison)}</span>
@@ -191,7 +201,7 @@ export default function Panier() {
                       </label>
                     ))}
                   </fieldset>
-                  <fieldset className="choix">
+                  <fieldset className="choix choix--grille">
                     <legend>Mode de paiement</legend>
                     {Object.entries(LIBELLES_PAIEMENT).map(([valeur, libelle]) => (
                       <label key={valeur} className="choix__option">

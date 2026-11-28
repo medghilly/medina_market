@@ -121,7 +121,7 @@ export default function TableauDeBord() {
                     <tr>
                       <th scope="col">#</th>
                       <th scope="col">Produit</th>
-                      <th scope="col">Catégorie</th>
+                      <th scope="col" className="tableau-top__categorie">Catégorie</th>
                       <th scope="col" className="a-droite">Quantité</th>
                       <th scope="col" className="a-droite">Chiffre d’affaires</th>
                     </tr>
@@ -131,7 +131,7 @@ export default function TableauDeBord() {
                       <tr key={p.produit_id}>
                         <td className="tableau-top__rang">{i + 1}</td>
                         <th scope="row"><Link to={`/produits/${p.produit_id}`}>{p.nom}</Link></th>
-                        <td className="texte-secondaire">{p.categorie}</td>
+                        <td className="texte-secondaire tableau-top__categorie">{p.categorie}</td>
                         <td className="a-droite nombre">{formatNombre(p.quantite)}</td>
                         <td className="a-droite nombre tableau-top__ca">{formatPrix(p.chiffre_affaires)}</td>
                       </tr>

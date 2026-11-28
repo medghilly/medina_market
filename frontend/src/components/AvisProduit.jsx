@@ -53,31 +53,23 @@ export default function AvisProduit({ produitId, moyenne, nomBoutique }) {
   const avis = useRequete(() => getAvis(produitId, page, tri, LIMITE), [produitId, page, tri])
   const d = avis.donnees
 
+  // Deux colonnes : titre et résumé à gauche, liste des avis à droite.
   return (
-    <section id="avis" aria-labelledby="titre-avis" className="avis">
-      <h2 id="titre-avis" className="titre-section">Avis clients</h2>
-      <BandeauErreur erreur={estErreurServeur(avis.erreur) ? avis.erreur : null} onReessayer={avis.recharger} />
-      {avis.erreur && !estErreurServeur(avis.erreur) && (
-        <p className="message-erreur">Les avis de ce produit ne peuvent pas être affichés pour le moment.</p>
-      )}
-      {!d && avis.chargement && <p className="texte-attente" aria-busy="true">Chargement des avis…</p>}
-
-      {d && d.total === 0 && (
-        <EtatVide icone="boite" titre="Aucun avis pour ce produit">
-          <p>Les avis des clients ayant acheté ce produit apparaîtront ici.</p>
-        </EtatVide>
-      )}
-
-      {d && d.total > 0 && (
-        <div className="avis__contenu">
+    <section id="avis" aria-labelledby="titre-avis" className="avis section-fiche">
+      <div className="avis__cote">
+        <h2 id="titre-avis" className="section-fiche__titre">Avis clients</h2>
+        {d && d.total > 0 && (
           <div className="avis__resume">
             {moyenne !== null && (
-              <>
+              <div className="avis__moyenne-ligne">
                 <p className="avis__moyenne">{formatNote(moyenne)}<span> / 5</span></p>
-                <Etoiles note={moyenne} taille={22} />
-              </>
+                <div>
+                  <Etoiles note={moyenne} taille={18} />
+                  <p className="avis__nombre">{d.total} avis</p>
+                </div>
+              </div>
             )}
-            <p className="avis__nombre">{d.total} avis</p>
+            {moyenne === null && <p className="avis__nombre">{d.total} avis</p>}
             <ul aria-label="Répartition des notes" className="repartition">
               {[5, 4, 3, 2, 1].map((n) => (
                 <li key={n}>
@@ -88,12 +80,28 @@ export default function AvisProduit({ produitId, moyenne, nomBoutique }) {
               ))}
             </ul>
           </div>
+        )}
+      </div>
 
+      <div className="avis__principal">
+        <BandeauErreur erreur={estErreurServeur(avis.erreur) ? avis.erreur : null} onReessayer={avis.recharger} />
+        {avis.erreur && !estErreurServeur(avis.erreur) && (
+          <p className="message-erreur">Les avis de ce produit ne peuvent pas être affichés pour le moment.</p>
+        )}
+        {!d && avis.chargement && <p className="texte-attente" aria-busy="true">Chargement des avis…</p>}
+
+        {d && d.total === 0 && (
+          <EtatVide icone="boite" titre="Aucun avis pour ce produit">
+            <p>Les avis des clients ayant acheté ce produit apparaîtront ici.</p>
+          </EtatVide>
+        )}
+
+        {d && d.total > 0 && (
           <div className="avis__liste" aria-busy={avis.chargement}>
             <div className="avis__barre">
               <p>Avis {(d.page - 1) * d.limite + 1}–{Math.min(d.page * d.limite, d.total)} sur {d.total}</p>
-              <div className="resultats__tri">
-                <label htmlFor="tri-avis">Trier</label>
+              <div className="avis__tri">
+                <label htmlFor="tri-avis">Trier par</label>
                 <select id="tri-avis" className="champ" value={tri} onChange={(e) => { setTri(e.target.value); setPage(1) }}>
                   <option value="recent">Récents</option>
                   <option value="utiles">Plus utiles</option>
@@ -105,8 +113,8 @@ export default function AvisProduit({ produitId, moyenne, nomBoutique }) {
             </ol>
             <Pagination page={d.page} pages={d.pages} onChange={setPage} />
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </section>
   )
 }

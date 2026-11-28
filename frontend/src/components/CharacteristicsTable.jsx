@@ -7,8 +7,8 @@ export default function CharacteristicsTable({ caracteristiques, titre = 'Caract
   const lignes = Object.entries(caracteristiques ?? {}).map(([cle, valeur]) => ({ cle, ...ligneCaracteristique(cle, valeur) }))
   if (lignes.length === 0) return null
   return (
-    <section className="carac" aria-labelledby="titre-carac">
-      <h2 id="titre-carac">{titre}</h2>
+    <section className="carac section-fiche" aria-labelledby="titre-carac">
+      <h2 id="titre-carac" className="section-fiche__titre">{titre}</h2>
       <table>
         <tbody>
           {lignes.map((l) => (

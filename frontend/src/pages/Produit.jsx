@@ -5,8 +5,9 @@ import { Link, useParams } from 'react-router-dom'
 import { getProduit } from '../api/api.js'
 import { useRequete } from '../hooks/useRequete.js'
 import { useSession } from '../etat/session.jsx'
-import { formatDateLongue, formatPrix, prixRemise } from '../utils/format.js'
+import { formatDateLongue, formatPrix, prixRemise, SEUIL_LIVRAISON_GRATUITE } from '../utils/format.js'
 import Vignette from '../components/Vignette.jsx'
+import Prix from '../components/Prix.jsx'
 import Etoiles, { formatNote } from '../components/Etoiles.jsx'
 import CharacteristicsTable from '../components/CharacteristicsTable.jsx'
 import AvisProduit, { Coche } from '../components/AvisProduit.jsx'
@@ -68,11 +69,11 @@ function Fiche({ produit: p }) {
 
         <div className="fiche__infos">
           <div>
-            <p className="surtitre surtitre--fin">{p.sous_categorie}</p>
+            <p className="fiche__surtitre">{p.categorie} · {p.sous_categorie}</p>
             <h1 className="titre-page">{p.nom}</h1>
             {nbAvis > 0 && moyenne !== null ? (
               <a href="#avis" className="fiche__note">
-                <Etoiles note={moyenne} taille={18} />
+                <Etoiles note={moyenne} taille={17} />
                 <strong>{formatNote(moyenne)}</strong><span>{nbAvis} avis</span>
               </a>
             ) : (
@@ -82,14 +83,12 @@ function Fiche({ produit: p }) {
 
           <div className="boite-prix">
             <div className="boite-prix__ligne">
-              {remise !== null ? (
+              <Prix montant={remise ?? p.prix} className="prix--grand" />
+              {remise !== null && (
                 <>
-                  <span className="prix prix--grand prix--promo">{formatPrix(remise)}</span>
                   <s className="prix-barre prix-barre--grand">{formatPrix(p.prix)}</s>
-                  <span className="badge-doux">−{p.promotion.pourcentage} %</span>
+                  <span className="badge badge--promo">−{p.promotion.pourcentage} %</span>
                 </>
-              ) : (
-                <span className="prix prix--grand">{formatPrix(p.prix)}</span>
               )}
             </div>
             <p>
@@ -122,10 +121,10 @@ function Fiche({ produit: p }) {
                   )
                 })}
               </div>
-              <p aria-live="polite" className={`stock ${stockInfo.classe}`}>{stockInfo.texte}</p>
+              <p aria-live="polite" className={`stock ${stockInfo.classe}`}><span aria-hidden="true" className="stock__point" />{stockInfo.texte}</p>
             </fieldset>
           ) : (
-            <p aria-live="polite" className={`stock ${stockInfo.classe}`}>{stockInfo.texte}</p>
+            <p aria-live="polite" className={`stock ${stockInfo.classe}`}><span aria-hidden="true" className="stock__point" />{stockInfo.texte}</p>
           )}
 
           {!p.actif && <p className="stock stock--epuise">Ce produit n’est plus proposé à la vente.</p>}
@@ -158,6 +157,21 @@ function Fiche({ produit: p }) {
             )}
           </div>
 
+          <ul className="fiche__avantages">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></svg>
+              Livraison offerte dès {SEUIL_LIVRAISON_GRATUITE} DT d’achats
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18" /><path d="M7 15h3" /></svg>
+              Carte, virement, e-Dinar ou paiement à la livraison
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.5V5l7-2.5L19 5v5.5C19 16.6 12 21 12 21z" /><path d="M9 11.5l2 2 4-4" /></svg>
+              Suivi de la commande dans votre espace client
+            </li>
+          </ul>
+
           <div className="carte-vendeur">
             <span aria-hidden="true" className="carte-vendeur__initiale">{p.vendeur.nom_boutique.charAt(0)}</span>
             <div>
@@ -172,16 +186,16 @@ function Fiche({ produit: p }) {
 
           {p.tags.length > 0 && (
             <div>
-              <p className="surtitre">Tags</p>
-              <ul className="puces">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              <p className="fiche__titre-tags">Tags</p>
+              <ul className="puces">
+                {p.tags.map((t) => <li key={t}><Link to={`/?tag=${encodeURIComponent(t)}`}>{t}</Link></li>)}
+              </ul>
             </div>
           )}
         </div>
       </div>
 
-      <div className="fiche__carac">
-        <CharacteristicsTable caracteristiques={p.caracteristiques} />
-      </div>
+      <CharacteristicsTable caracteristiques={p.caracteristiques} />
 
       <AvisProduit produitId={p._id} moyenne={nbAvis > 0 ? moyenne : null} nomBoutique={p.vendeur.nom_boutique} />
     </>
