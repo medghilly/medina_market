@@ -1,14 +1,13 @@
 // F2 – Recherche plein texte : résultats classés par pertinence (index texte).
 import { Link, useSearchParams } from 'react-router-dom'
 import { rechercher } from '../api/api.js'
-import { construireUrl } from '../api/client.js'
 import { useRequete } from '../hooks/useRequete.js'
 import ProductCard from '../components/ProductCard.jsx'
 import Pagination from '../components/Pagination.jsx'
 import { BandeauErreur, EtatVide, GrilleSquelette, estErreurServeur } from '../components/Etats.jsx'
 import { messageRecherche } from '../utils/erreurs.js'
+import { CATEGORIES } from '../utils/format.js'
 
-const CATEGORIES = ['Alimentation', 'Artisanat', 'Maison', 'Mode', 'Électronique', 'Beauté']
 const LIMITE = 20
 
 export default function Recherche() {
@@ -35,12 +34,9 @@ export default function Recherche() {
         <h1 className="titre-page titre-page--moyen">Résultats pour « {q} »</h1>
 
         {liste && liste.total > 0 && (
-          <div className="resultats__barre" style={{ margin: '10px 0 24px' }}>
-            <p aria-live="polite" style={{ margin: 0, color: 'var(--texte-secondaire)', fontSize: 16 }}>
-              <strong style={{ color: 'var(--texte)' }}>{liste.total} produit{liste.total > 1 ? 's' : ''}</strong>, classés par pertinence
-            </p>
-            <code className="requete-api">GET {construireUrl('/recherche', { q, page, limite: LIMITE })}</code>
-          </div>
+          <p aria-live="polite" className="recherche__compte">
+            <strong>{liste.total} produit{liste.total > 1 ? 's' : ''}</strong>, classés par pertinence
+          </p>
         )}
 
         {resultats.chargement && <div style={{ marginTop: 24 }}><GrilleSquelette nombre={4} large /></div>}

@@ -5,6 +5,12 @@ const dinars = new Intl.NumberFormat('fr-FR', {
 })
 export const formatPrix = (montant) => `${dinars.format(montant)} DT`
 
+// Les 6 catégories du jeu de données, dans l'ordre alphabétique.
+export const CATEGORIES = ['Alimentation', 'Artisanat', 'Beauté', 'Électronique', 'Maison', 'Mode']
+
+// Seuil de la livraison gratuite (même règle que le récapitulatif du panier).
+export const SEUIL_LIVRAISON_GRATUITE = 150
+
 // Nombre avec séparateur de milliers et `decimales` chiffres après la virgule.
 export const formatNombre = (n, decimales = 0) =>
   n.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales })

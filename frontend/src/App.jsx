@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header.jsx'
+import PiedDePage from './components/PiedDePage.jsx'
 import RemonterEnHaut from './components/RemonterEnHaut.jsx'
 import Catalogue from './pages/Catalogue.jsx'
 import Recherche from './pages/Recherche.jsx'
@@ -39,6 +40,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
+      <PiedDePage />
     </>
   )
 }

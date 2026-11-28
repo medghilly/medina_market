@@ -1,13 +1,15 @@
 // Vignette de remplacement : les URL d'images du jeu de données pointent vers
 // un CDN fictif, chaque produit affiche donc un visuel propre à sa catégorie.
+// Trois familles de teintes très pâles (vert, bleu, neutre) pour rester dans
+// la palette ; l'étoile à huit branches rappelle le logo.
 
 const CATEGORIES = {
-  Alimentation: { fond: '#EAF0DC', trait: '#4E6B2A', icone: 'ali' },
-  Artisanat: { fond: '#F5E3D7', trait: '#9A4423', icone: 'art' },
-  Maison: { fond: '#E3ECF6', trait: '#1F5FA8', icone: 'mai' },
-  Mode: { fond: '#F1E3EC', trait: '#84385F', icone: 'mod' },
-  Électronique: { fond: '#E3E7ED', trait: '#37465A', icone: 'ele' },
-  Beauté: { fond: '#F4EAD9', trait: '#8A5A12', icone: 'bea' },
+  Alimentation: { fond: '#EEF5F0', trait: '#2E6B4F', icone: 'ali' },
+  Beauté: { fond: '#F1F5EF', trait: '#4C6A3F', icone: 'bea' },
+  Maison: { fond: '#EEF3F9', trait: '#1F5FA8', icone: 'mai' },
+  Mode: { fond: '#F0F2F8', trait: '#384A7A', icone: 'mod' },
+  Artisanat: { fond: '#F5F3EF', trait: '#6A5A47', icone: 'art' },
+  Électronique: { fond: '#F1F3F5', trait: '#3A4656', icone: 'ele' },
 }
 
 const ICONES = {
@@ -19,7 +21,7 @@ const ICONES = {
   bea: ['M10 2h4v3h-4z', 'M9 5h6v2l1.5 2v11a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9L9 7z', 'M7.5 12.5h9', 'M12 14.5c1 1.2 1.5 2 1.5 2.7a1.5 1.5 0 0 1-3 0c0-.7.5-1.5 1.5-2.7z'],
 }
 
-const TAILLES_ICONE = { s: '55%', m: '38%', l: '34%' }
+const TAILLES_ICONE = { s: '50%', m: '34%', l: '30%' }
 
 export default function Vignette({ categorie, sku, taille = 'm', ratio = '4 / 3', arrondi = '0px' }) {
   const c = CATEGORIES[categorie] ?? CATEGORIES.Artisanat
@@ -28,19 +30,20 @@ export default function Vignette({ categorie, sku, taille = 'm', ratio = '4 / 3'
     <div
       role="img"
       aria-label={`Vignette ${categorie}, ${sku}`}
-      className="vignette"
+      className={`vignette vignette--${taille}`}
       style={{ aspectRatio: ratio, background: c.fond, borderRadius: arrondi }}
     >
-      <svg className="vignette__motif" width="70%" height="70%" viewBox="0 0 24 24" fill="none" stroke={c.trait} strokeWidth="0.35" strokeLinejoin="round" aria-hidden="true">
-        <rect x="6" y="6" width="12" height="12" />
-        <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" />
-        <rect x="8.5" y="8.5" width="7" height="7" />
-        <rect x="8.5" y="8.5" width="7" height="7" transform="rotate(45 12 12)" />
-      </svg>
-      <svg className="vignette__icone" width={tailleIcone} height={tailleIcone} viewBox="0 0 24 24" fill="none" stroke={c.trait} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {taille !== 's' && (
+        <svg className="vignette__motif" width="78%" height="78%" viewBox="0 0 24 24" fill="none" stroke={c.trait} strokeWidth="0.25" strokeLinejoin="round" aria-hidden="true">
+          <rect x="6" y="6" width="12" height="12" />
+          <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" />
+          <rect x="8.5" y="8.5" width="7" height="7" />
+          <rect x="8.5" y="8.5" width="7" height="7" transform="rotate(45 12 12)" />
+        </svg>
+      )}
+      <svg className="vignette__icone" width={tailleIcone} height={tailleIcone} viewBox="0 0 24 24" fill="none" stroke={c.trait} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {ICONES[c.icone].map((d) => <path key={d} d={d} />)}
       </svg>
-      {taille !== 's' && <span className="vignette__sku" style={{ color: c.trait }}>{sku}</span>}
     </div>
   )
 }

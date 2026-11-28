@@ -5,13 +5,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { passerCommande } from '../api/api.js'
 import { useSession } from '../etat/session.jsx'
-import { formatPrix, prixRemise, LIBELLES_PAIEMENT } from '../utils/format.js'
+import { formatPrix, prixRemise, LIBELLES_PAIEMENT, SEUIL_LIVRAISON_GRATUITE } from '../utils/format.js'
 import Vignette from '../components/Vignette.jsx'
 import { Coche } from '../components/AvisProduit.jsx'
 import { BandeauErreur, estErreurServeur } from '../components/Etats.jsx'
 import { messageCommande, messageLigne } from '../utils/erreurs.js'
 
-const SEUIL_LIVRAISON_GRATUITE = 150
 const FRAIS_LIVRAISON = 8
 
 const prixLigne = (l) => prixRemise(l) ?? l.prix
