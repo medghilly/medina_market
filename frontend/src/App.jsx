@@ -4,6 +4,7 @@ import RemonterEnHaut from './components/RemonterEnHaut.jsx'
 import Catalogue from './pages/Catalogue.jsx'
 import Recherche from './pages/Recherche.jsx'
 import Produit from './pages/Produit.jsx'
+import Panier from './pages/Panier.jsx'
 import Introuvable from './pages/Introuvable.jsx'
 
 // Chaque page gère son conteneur (.page), pour que le bandeau d'erreur
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/" element={<Catalogue />} />                    {/* F1 */}
           <Route path="/recherche" element={<Recherche />} />           {/* F2 */}
           <Route path="/produits/:id" element={<Produit />} />          {/* F3 */}
+          <Route path="/panier" element={<Panier />} />                 {/* F4 */}
           <Route path="*" element={<Introuvable />} />
         </Routes>
       </main>
