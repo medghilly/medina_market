@@ -9,6 +9,7 @@ import { formatPrix, prixRemise, LIBELLES_PAIEMENT } from '../utils/format.js'
 import Vignette from '../components/Vignette.jsx'
 import { Coche } from '../components/AvisProduit.jsx'
 import { BandeauErreur, estErreurServeur } from '../components/Etats.jsx'
+import { messageCommande, messageLigne } from '../utils/erreurs.js'
 
 const SEUIL_LIVRAISON_GRATUITE = 150
 const FRAIS_LIVRAISON = 8
@@ -33,7 +34,6 @@ function Succes({ commande }) {
 
 function LignePanier({ ligne: l, erreur, onQuantite, onRetirer }) {
   const prix = prixLigne(l)
-  const disponible = erreur?.details?.disponible
   return (
     <li className={`ligne-panier${erreur ? ' ligne-panier--erreur' : ''}`}>
       <div className="ligne-panier__contenu">
@@ -63,10 +63,11 @@ function LignePanier({ ligne: l, erreur, onQuantite, onRetirer }) {
       </div>
       {erreur && (
         <p role="alert" className="ligne-panier__alerte">
-          {erreur.code === 'STOCK_INSUFFISANT'
-            ? `Stock insuffisant pour ${l.nom}${l.taille ? ` (taille ${l.taille})` : ''} : il reste ${disponible} pièce${disponible > 1 ? 's' : ''}`
-            : erreur.message}
-          <Link to={`/produits/${l.produit_id}`}>{l.taille ? 'Choisir une autre taille' : 'Voir le produit'}</Link>
+          {messageLigne(erreur, l)}
+          {/* Un produit retiré de la vente n'a plus de fiche utile. */}
+          {erreur.code !== 'PRODUIT_INACTIF' && (
+            <Link to={`/produits/${l.produit_id}`}>{l.taille ? 'Choisir une autre taille' : 'Voir le produit'}</Link>
+          )}
         </p>
       )}
     </li>
@@ -130,12 +131,12 @@ export default function Panier() {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5" /><path d="M12 16.5h0.01" />
             </svg>
-            <p><strong>La commande n’a pas pu être passée.</strong> Un article n’est plus disponible dans la quantité demandée. Modifiez la ligne signalée puis confirmez à nouveau.</p>
+            <p><strong>La commande n’a pas pu être passée.</strong> {messageCommande(erreur)}</p>
           </div>
         )}
         {erreurGenerale && (
           <div role="alert" className="alerte">
-            <p><strong>La commande n’a pas pu être passée.</strong> {erreurGenerale.message}</p>
+            <p><strong>La commande n’a pas pu être passée.</strong> {messageCommande(erreurGenerale)}</p>
           </div>
         )}
 

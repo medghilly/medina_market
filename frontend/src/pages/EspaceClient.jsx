@@ -11,6 +11,7 @@ import Pagination from '../components/Pagination.jsx'
 import StatutBadge from '../components/StatutBadge.jsx'
 import DetailCommande from '../components/DetailCommande.jsx'
 import { BandeauErreur, EtatVide, estErreurServeur } from '../components/Etats.jsx'
+import { MESSAGE_COMPTE_INCONNU, MESSAGE_EMAIL_INVALIDE, MESSAGE_HISTORIQUE } from '../utils/erreurs.js'
 
 const EMAIL_VALIDE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // Cliente du jeu de données avec 10 commandes aux statuts variés (C00213).
@@ -31,7 +32,7 @@ function Connexion() {
     e.preventDefault()
     const saisie = email.trim()
     if (!EMAIL_VALIDE.test(saisie)) {
-      setMessage('Saisissez une adresse e-mail valide, par exemple prenom.nom@exemple.tn.')
+      setMessage(MESSAGE_EMAIL_INVALIDE)
       return
     }
     setEnvoi(true)
@@ -42,8 +43,8 @@ function Connexion() {
       const retour = params.get('retour')
       if (retour?.startsWith('/') && !retour.startsWith('//')) navigate(retour)
     } catch (err) {
-      if (err.status === 404) setMessage('Aucun compte n’est associé à cette adresse. Vérifiez l’orthographe ou utilisez l’e-mail de votre commande.')
-      else if (err.status === 400) setMessage(err.message)
+      if (err.status === 404) setMessage(MESSAGE_COMPTE_INCONNU)
+      else if (err.status === 400) setMessage(MESSAGE_EMAIL_INVALIDE)
       else setErreurServeur(err)
     } finally {
       setEnvoi(false)
@@ -121,6 +122,9 @@ function Historique({ client }) {
   }
 
   const erreurServeur = [commandes.erreur, detail.erreur].find(estErreurServeur) ?? null
+  // 400 ou 404 : client disparu (liste) ou numéro de commande inexistant dans l'URL (détail).
+  const historiqueIndisponible = [400, 404].includes(commandes.erreur?.status)
+  const commandeIntrouvable = [400, 404].includes(detail.erreur?.status)
 
   return (
     <>
@@ -128,6 +132,7 @@ function Historique({ client }) {
       <h2 className="titre-section">Mes commandes</h2>
 
       {commandes.chargement && !liste && <div className="squelette-bloc" style={{ height: 300 }} aria-busy="true" aria-label="Chargement des commandes" />}
+      {historiqueIndisponible && <div role="alert" className="alerte"><p>{MESSAGE_HISTORIQUE}</p></div>}
 
       {liste && liste.total === 0 && (
         <EtatVide icone="boite" titre="Vous n’avez pas encore passé de commande" action={<Link to="/" className="bouton bouton--primaire">Découvrir le catalogue</Link>}>
@@ -179,8 +184,8 @@ function Historique({ client }) {
       )}
 
       {detail.donnees && <DetailCommande ref={refDetail} commande={detail.donnees} />}
-      {detail.erreur?.status === 404 && (
-        <p className="message-erreur">La commande {choisie} est introuvable.</p>
+      {commandeIntrouvable && (
+        <p className="message-erreur">La commande {choisie} est introuvable. Choisissez une commande dans la liste ci-dessus.</p>
       )}
     </>
   )

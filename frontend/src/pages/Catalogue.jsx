@@ -9,6 +9,7 @@ import { useRequete } from '../hooks/useRequete.js'
 import ProductCard from '../components/ProductCard.jsx'
 import Pagination from '../components/Pagination.jsx'
 import { BandeauErreur, EtatVide, GrilleSquelette, estErreurServeur } from '../components/Etats.jsx'
+import { messageFiltres } from '../utils/erreurs.js'
 
 const TRIS = [
   { valeur: 'recent', libelle: 'Nouveautés' },
@@ -136,7 +137,7 @@ export default function Catalogue() {
                 </div>
               </div>
               {(erreurSaisie || erreurPrixApi) && (
-                <p id="prix-erreur" className="message-erreur">{erreurSaisie?.message ?? erreurPrixApi.message}</p>
+                <p id="prix-erreur" className="message-erreur">{erreurSaisie?.message ?? messageFiltres(erreurPrixApi)}</p>
               )}
             </fieldset>
 
@@ -186,10 +187,10 @@ export default function Catalogue() {
             )}
             {!produits.chargement && erreurAutre && (
               <EtatVide
-                titre="Paramètre invalide"
+                titre="Ces filtres ne sont pas valides"
                 action={<button type="button" className="bouton bouton--primaire" onClick={() => setUrl({})}>Réinitialiser les filtres</button>}
               >
-                <p>{erreurAutre.message}</p>
+                <p>{messageFiltres(erreurAutre)}</p>
               </EtatVide>
             )}
           </section>

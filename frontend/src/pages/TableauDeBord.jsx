@@ -7,6 +7,7 @@ import { useRequete } from '../hooks/useRequete.js'
 import { formatNombre, formatPrix, MOIS_LONGS } from '../utils/format.js'
 import GraphiqueCA from '../components/GraphiqueCA.jsx'
 import { BandeauErreur, estErreurServeur } from '../components/Etats.jsx'
+import { messageTableau } from '../utils/erreurs.js'
 
 const ANNEES = ['2026', '2025', '2024']
 const ANNEE_DEFAUT = '2025'
@@ -94,7 +95,7 @@ export default function TableauDeBord() {
           </div>
         </div>
 
-        {erreurAutre && <div role="alert" className="alerte"><p>{erreurAutre.message}</p></div>}
+        {erreurAutre && <div role="alert" className="alerte"><p>{messageTableau(erreurAutre)}</p></div>}
 
         <Indicateurs resume={resume.donnees} annee={annee} />
 

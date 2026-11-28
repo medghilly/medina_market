@@ -6,6 +6,7 @@ import { useRequete } from '../hooks/useRequete.js'
 import ProductCard from '../components/ProductCard.jsx'
 import Pagination from '../components/Pagination.jsx'
 import { BandeauErreur, EtatVide, GrilleSquelette, estErreurServeur } from '../components/Etats.jsx'
+import { messageRecherche } from '../utils/erreurs.js'
 
 const CATEGORIES = ['Alimentation', 'Artisanat', 'Maison', 'Mode', 'Électronique', 'Beauté']
 const LIMITE = 20
@@ -16,7 +17,7 @@ export default function Recherche() {
   const page = Number(url.get('page') ?? 1)
   const resultats = useRequete(() => rechercher(q, page, LIMITE), [q, page])
   const liste = resultats.donnees
-  const erreur400 = resultats.erreur?.status === 400 ? resultats.erreur : null
+  const erreur400 = resultats.erreur?.status === 400 ? messageRecherche(q) : null
 
   const suggestions = (
     <ul aria-label="Suggestions de catégories" className="suggestions">
@@ -55,10 +56,10 @@ export default function Recherche() {
 
         {!resultats.chargement && ((liste && liste.total === 0) || erreur400) && (
           <div style={{ marginTop: 24 }}>
-            <EtatVide icone="recherche" plein titre={erreur400 ? 'Recherche trop courte' : 'Aucun produit ne correspond à votre recherche'}>
+            <EtatVide icone="recherche" plein titre={erreur400 ? erreur400.titre : 'Aucun produit ne correspond à votre recherche'}>
               <p>
                 {erreur400
-                  ? erreur400.message
+                  ? erreur400.texte
                   : 'Vérifiez l’orthographe, essayez un mot plus général (« tapis » plutôt que « tapis berbère bleu ») ou parcourez une catégorie :'}
               </p>
               {suggestions}

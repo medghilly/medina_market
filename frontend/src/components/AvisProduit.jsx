@@ -57,6 +57,9 @@ export default function AvisProduit({ produitId, moyenne, nomBoutique }) {
     <section id="avis" aria-labelledby="titre-avis" className="avis">
       <h2 id="titre-avis" className="titre-section">Avis clients</h2>
       <BandeauErreur erreur={estErreurServeur(avis.erreur) ? avis.erreur : null} onReessayer={avis.recharger} />
+      {avis.erreur && !estErreurServeur(avis.erreur) && (
+        <p className="message-erreur">Les avis de ce produit ne peuvent pas être affichés pour le moment.</p>
+      )}
       {!d && avis.chargement && <p className="texte-attente" aria-busy="true">Chargement des avis…</p>}
 
       {d && d.total === 0 && (

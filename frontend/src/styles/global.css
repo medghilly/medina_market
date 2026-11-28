@@ -231,7 +231,6 @@ code { font-family: var(--police-code); }
 .etat-vide--plein { border-style: solid; border-color: var(--bordure); }
 .etat-vide h2 { margin: 0; font-size: 20px; }
 .etat-vide p { margin: 0; color: var(--texte-secondaire); max-width: 520px; }
-.etat-vide .etat-vide__code { font-family: var(--police-titre); font-size: 48px; font-weight: 600; color: var(--primaire); line-height: 1; }
 .suggestions { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .suggestions a {
   display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 22px;

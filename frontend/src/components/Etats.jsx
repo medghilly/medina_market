@@ -1,7 +1,9 @@
 // États communs à tous les écrans (planche « États communs » de la maquette) :
 // chargement, liste vide, introuvable (404) et serveur injoignable (500).
+// Les textes ne montrent jamais de code d'erreur (voir utils/erreurs.js).
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { messageServeur } from '../utils/erreurs.js'
 
 export function GrilleSquelette({ nombre = 8, large = false }) {
   return (
@@ -27,14 +29,19 @@ export const ICONES_VIDE = {
   boite: ['M4 7l2-3h12l2 3', 'M4 7v12a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7z', 'M9 11a3 3 0 0 0 6 0'],
 }
 
+function IconeVide({ icone, plein }) {
+  return (
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" style={{ stroke: plein ? 'var(--primaire)' : 'var(--texte-secondaire)' }} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {icone !== 'boite' && <circle cx="11" cy="11" r="7" />}
+      {ICONES_VIDE[icone].map((d) => <path key={d} d={d} />)}
+    </svg>
+  )
+}
+
 export function EtatVide({ icone = 'filtres', titre, children, action, plein = false }) {
-  const loupe = icone !== 'boite'
   return (
     <div className={`etat-vide${plein ? ' etat-vide--plein' : ''}`}>
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" style={{ stroke: plein ? 'var(--primaire)' : 'var(--texte-secondaire)' }} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {loupe && <circle cx="11" cy="11" r="7" />}
-        {ICONES_VIDE[icone].map((d) => <path key={d} d={d} />)}
-      </svg>
+      <IconeVide icone={icone} plein={plein} />
       <h2>{titre}</h2>
       {children}
       {action}
@@ -42,10 +49,11 @@ export function EtatVide({ icone = 'filtres', titre, children, action, plein = f
   )
 }
 
+// Produit, commande ou page inexistants (404) : un titre clair, sans le code.
 export function Introuvable({ titre, children, lien = '/', libelleLien = 'Retour au catalogue' }) {
   return (
     <div className="etat-vide etat-vide--plein">
-      <p className="etat-vide__code">404</p>
+      <IconeVide icone="recherche" plein />
       <h2>{titre}</h2>
       {children}
       <Link to={lien} className="bouton bouton--contour">{libelleLien}</Link>
@@ -57,7 +65,7 @@ export function Introuvable({ titre, children, lien = '/', libelleLien = 'Retour
 export function BandeauErreur({ erreur, onReessayer }) {
   const [essai, setEssai] = useState(false)
   if (!erreur) return null
-  const code = erreur.status ? ` (erreur ${erreur.status})` : ''
+  const { titre, texte } = messageServeur(erreur)
 
   function reessayer() {
     setEssai(true)
@@ -71,7 +79,7 @@ export function BandeauErreur({ erreur, onReessayer }) {
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 3l9.5 17h-19z" /><path d="M12 10v4.5" /><path d="M12 17.5h0.01" />
         </svg>
-        <p><strong>Le serveur ne répond pas.</strong> Vérifiez votre connexion ou réessayez dans un instant{code}.</p>
+        <p><strong>{titre}</strong> {texte}</p>
         <button type="button" onClick={reessayer} disabled={essai}>
           {essai && <span aria-hidden="true" className="roue" />}
           {essai ? 'Nouvelle tentative…' : 'Réessayer'}
