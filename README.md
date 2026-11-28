@@ -45,8 +45,19 @@ versionné) et renseigner `MONGODB_URI`, `MONGODB_DB`, `DJANGO_SECRET_KEY`,
 
 ### Frontend (React)
 
-- Installation : à compléter.
-- Lancement : à compléter.
+React + Vite, React Router, Recharts. Prérequis : Node.js 20 ou plus.
+
+```powershell
+cd frontend
+npm install          # installation des dépendances
+npm run dev          # http://localhost:5173, branché sur l'API Django
+npm run dev:mock     # http://localhost:5173, données fictives (sans backend)
+```
+
+Avec `npm run dev`, Vite relaie les appels `/api` vers l'API Django
+(`http://localhost:8000`) : l'API doit être lancée en même temps. Avec
+`npm run dev:mock`, l'interface utilise des données fictives tirées du jeu de
+données (`frontend/src/api/mock/`).
 
 ### Routes de l'API
 

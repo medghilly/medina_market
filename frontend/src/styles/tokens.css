@@ -1,0 +1,65 @@
+/* Jetons du design Médina Market (repris de la maquette Claude Design).
+   Toute couleur, police ou rayon utilisé dans l'application vient d'ici. */
+:root {
+  /* Fonds et surfaces */
+  --fond: #F7F3EC;
+  --surface: #FFFFFF;
+  --surface-champ: #FBF9F5;
+  --surface-puce: #EFE9DE;
+  --squelette: #EDE6D9;
+  --squelette-fonce: #E6DED0;
+
+  /* Bordures */
+  --bordure: #E4DCCD;
+  --bordure-champ: #CFC5B3;
+
+  /* Texte */
+  --texte: #23262B;
+  --texte-nav: #3D4149;
+  --texte-secondaire: #5C6068;
+  --texte-desactive: #8A8F98;
+
+  /* Couleur principale (bleu de Sidi Bou Saïd) et accent (terracotta) */
+  --primaire: #1F5FA8;
+  --primaire-survol: #174A84;
+  --primaire-doux: #E8F0FA;
+  --accent: #B4532A;
+
+  --accent-doux: #F8E6DC;
+  --alerte: #8E3E1C;
+
+  /* Succès, réponses du vendeur, tailles épuisées */
+  --succes: #245A29;
+  --succes-fond: #E3F1E3;
+  --reponse-fond: #F4F7FB;
+  --reponse-bordure: #D5E2F1;
+  --epuise-fond: #F3EFE7;
+  --epuise-texte: #6B7079;
+
+  /* Notes */
+  --etoile: #B7791F;
+  --etoile-vide: #DDD5C6;
+
+  /* Erreurs */
+  --erreur: #A3271F;
+  --erreur-fonce: #7E1F18;
+  --erreur-fond: #FBE3E1;
+  --erreur-bordure: #F0B9B3;
+  --erreur-champ: #FDF3F2;
+
+  /* Typographie */
+  --police-titre: 'Fraunces', Georgia, serif;
+  --police-texte: 'Instrument Sans', system-ui, sans-serif;
+  --police-code: ui-monospace, Menlo, monospace;
+
+  /* Rayons */
+  --rayon-carte: 14px;
+  --rayon-bloc: 16px;
+  --rayon-bouton: 10px;
+  --rayon-champ: 8px;
+  --rayon-badge: 6px;
+
+  /* Mise en page */
+  --largeur-max: 1280px;
+  --ombre-carte: 0 1px 2px rgba(35, 38, 43, 0.05);
+}

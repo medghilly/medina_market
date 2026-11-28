@@ -37,3 +37,6 @@ staticfiles/
 .idea/
 .DS_Store
 Thumbs.db
+
+# --- Maquette Claude Design (matériau de travail, hors dépôt) --------------
+design/
