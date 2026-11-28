@@ -5,6 +5,8 @@ import Catalogue from './pages/Catalogue.jsx'
 import Recherche from './pages/Recherche.jsx'
 import Produit from './pages/Produit.jsx'
 import Panier from './pages/Panier.jsx'
+import EspaceClient from './pages/EspaceClient.jsx'
+import Commande from './pages/Commande.jsx'
 import Introuvable from './pages/Introuvable.jsx'
 
 // Chaque page gère son conteneur (.page), pour que le bandeau d'erreur
@@ -20,6 +22,8 @@ export default function App() {
           <Route path="/recherche" element={<Recherche />} />           {/* F2 */}
           <Route path="/produits/:id" element={<Produit />} />          {/* F3 */}
           <Route path="/panier" element={<Panier />} />                 {/* F4 */}
+          <Route path="/compte" element={<EspaceClient />} />           {/* F5 */}
+          <Route path="/commandes/:numero" element={<Commande />} />    {/* F5 */}
           <Route path="*" element={<Introuvable />} />
         </Routes>
       </main>
