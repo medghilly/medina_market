@@ -1,0 +1,39 @@
+# --- Fichiers locaux, hors livrables ---------------------------------------
+.claude/
+CONTEXTE_PROJET_CLAUDE.md
+Projet MongoDB – Médina Market.docx
+sauvegardes/
+docs/
+captures_explain/
+
+# --- Rapport : seul le PDF rapport/partie1.pdf est versionné ---------------
+# (sources LaTeX, figures et main.pdf restent en local)
+rapport/*
+!rapport/partie1.pdf
+
+# --- Frontend React (Node.js) ----------------------------------------------
+node_modules/
+dist/
+build/
+coverage/
+npm-debug.log*
+
+# --- Backend Django (Python) -----------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+db.sqlite3
+staticfiles/
+
+# --- Secrets : la chaîne de connexion reste dans .env, jamais dans Git -----
+.env
+.env.*
+!.env.example
+
+# --- Éditeurs / système ----------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
