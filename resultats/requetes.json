@@ -1,0 +1,1852 @@
+{
+  "R1": [
+    {
+      "nom": "Mergoum berbère turquoise 120x180 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 2154
+    },
+    {
+      "nom": "Mergoum berbère blanc 120x180 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 2125
+    },
+    {
+      "nom": "Mergoum berbère bordeaux 120x180 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 1986
+    },
+    {
+      "nom": "Mergoum berbère beige 120x180 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 1748
+    },
+    {
+      "nom": "Mergoum berbère rouge 200x300 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 1676
+    },
+    {
+      "nom": "Mergoum berbère bleu 200x300 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 1279
+    },
+    {
+      "nom": "Kilim tissé main turquoise 80x150 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 1197
+    },
+    {
+      "nom": "Kilim tissé main vert 80x150 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 1161
+    },
+    {
+      "nom": "Mergoum berbère turquoise 120x180 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 1142
+    },
+    {
+      "nom": "Kilim tissé main ocre 160x230 cm",
+      "sous_categorie": "Tapis et kilims",
+      "prix": 1080
+    }
+  ],
+  "R2": 313,
+  "R3": [
+    {
+      "sku": "ART-00766",
+      "nom": "Khomsa en argent",
+      "prix": 50
+    },
+    {
+      "sku": "MOD-00586",
+      "nom": "Pyjama enfant noir en laine",
+      "prix": 50
+    },
+    {
+      "sku": "MAI-00340",
+      "nom": "Housse de coussin brodée bordeaux",
+      "prix": 54
+    },
+    {
+      "sku": "ART-00099",
+      "nom": "Khomsa en argent",
+      "prix": 55
+    },
+    {
+      "sku": "ART-00543",
+      "nom": "Panier tressé en palmier",
+      "prix": 59
+    },
+    {
+      "sku": "ART-00733",
+      "nom": "Khomsa en argent",
+      "prix": 59
+    },
+    {
+      "sku": "MOD-00517",
+      "nom": "Babouches en cuir naturel",
+      "prix": 61
+    },
+    {
+      "sku": "MOD-00442",
+      "nom": "Ensemble enfant blanc",
+      "prix": 61
+    },
+    {
+      "sku": "MAI-00577",
+      "nom": "Suspension en osier",
+      "prix": 62
+    },
+    {
+      "sku": "MAI-00106",
+      "nom": "Fouta de hammam bleu",
+      "prix": 68
+    },
+    {
+      "sku": "MAI-00454",
+      "nom": "Housse de coussin brodée noir",
+      "prix": 68
+    },
+    {
+      "sku": "MAI-00618",
+      "nom": "Suspension en osier",
+      "prix": 69
+    },
+    {
+      "sku": "MOD-00395",
+      "nom": "Chemise vert en lin",
+      "prix": 71
+    },
+    {
+      "sku": "ART-00712",
+      "nom": "Collier en argent ocre",
+      "prix": 74
+    },
+    {
+      "sku": "MOD-00123",
+      "nom": "Ensemble enfant bordeaux",
+      "prix": 74
+    },
+    {
+      "sku": "MAI-00642",
+      "nom": "Housse de coussin brodée bleu",
+      "prix": 74
+    },
+    {
+      "sku": "MAI-00292",
+      "nom": "Couscoussier en inox 50 ml",
+      "prix": 75
+    },
+    {
+      "sku": "MOD-00062",
+      "nom": "Ensemble enfant noir",
+      "prix": 76
+    },
+    {
+      "sku": "MOD-00220",
+      "nom": "Sandales bleu",
+      "prix": 77
+    },
+    {
+      "sku": "MAI-00091",
+      "nom": "Tajine en terre cuite",
+      "prix": 78
+    },
+    {
+      "sku": "MOD-00429",
+      "nom": "Pull ocre en soie",
+      "prix": 78
+    },
+    {
+      "sku": "MAI-00797",
+      "nom": "Housse de coussin brodée naturel",
+      "prix": 78
+    },
+    {
+      "sku": "MOD-00189",
+      "nom": "Chéchia traditionnelle bordeaux",
+      "prix": 79
+    },
+    {
+      "sku": "MAI-00003",
+      "nom": "Housse de coussin brodée noir",
+      "prix": 80
+    },
+    {
+      "sku": "ART-00516",
+      "nom": "Khomsa en argent",
+      "prix": 83
+    },
+    {
+      "sku": "ART-00782",
+      "nom": "Panier tressé en palmier",
+      "prix": 86
+    },
+    {
+      "sku": "ART-00450",
+      "nom": "Assiette peinte à la main vert",
+      "prix": 86
+    },
+    {
+      "sku": "ART-00304",
+      "nom": "Couffin en alfa ocre",
+      "prix": 87
+    },
+    {
+      "sku": "MOD-00775",
+      "nom": "Foulard turquoise en coton",
+      "prix": 87
+    },
+    {
+      "sku": "ART-00153",
+      "nom": "Assiette peinte à la main bleu",
+      "prix": 89
+    },
+    {
+      "sku": "ART-00104",
+      "nom": "Assiette peinte à la main beige",
+      "prix": 89
+    },
+    {
+      "sku": "MOD-00547",
+      "nom": "Chemise noir en coton",
+      "prix": 90
+    },
+    {
+      "sku": "ART-00432",
+      "nom": "Khomsa en argent",
+      "prix": 93
+    },
+    {
+      "sku": "ART-00727",
+      "nom": "Lanterne en cuivre",
+      "prix": 96
+    },
+    {
+      "sku": "MOD-00467",
+      "nom": "Blouse naturel en soie",
+      "prix": 99
+    },
+    {
+      "sku": "ART-00428",
+      "nom": "Lanterne en cuivre",
+      "prix": 100
+    },
+    {
+      "sku": "ART-00127",
+      "nom": "Khomsa en argent",
+      "prix": 105
+    },
+    {
+      "sku": "MAI-00125",
+      "nom": "Tajine en terre cuite",
+      "prix": 107
+    },
+    {
+      "sku": "MOD-00589",
+      "nom": "Sandales blanc",
+      "prix": 108
+    },
+    {
+      "sku": "ART-00381",
+      "nom": "Plat en céramique de Nabeul bleu",
+      "prix": 108
+    },
+    {
+      "sku": "ART-00424",
+      "nom": "Khomsa en argent",
+      "prix": 110
+    },
+    {
+      "sku": "ART-00510",
+      "nom": "Vase en céramique bleu",
+      "prix": 111
+    },
+    {
+      "sku": "MAI-00742",
+      "nom": "Lampe en cuivre ajourée",
+      "prix": 113
+    },
+    {
+      "sku": "MOD-00240",
+      "nom": "Robe blanc en lin",
+      "prix": 121
+    },
+    {
+      "sku": "MAI-00584",
+      "nom": "Couscoussier en inox 100 ml",
+      "prix": 127
+    },
+    {
+      "sku": "ART-00043",
+      "nom": "Lanterne en cuivre",
+      "prix": 128
+    },
+    {
+      "sku": "MOD-00311",
+      "nom": "Baskets noir",
+      "prix": 134
+    },
+    {
+      "sku": "MAI-00193",
+      "nom": "Lampe en cuivre ajourée",
+      "prix": 139
+    },
+    {
+      "sku": "MOD-00425",
+      "nom": "Chemise rouge en coton",
+      "prix": 141
+    },
+    {
+      "sku": "MOD-00791",
+      "nom": "Blouse blanc en lin",
+      "prix": 147
+    },
+    {
+      "sku": "MOD-00296",
+      "nom": "Jebba brodée turquoise",
+      "prix": 148
+    }
+  ],
+  "R4": 776,
+  "R5": [
+    {
+      "sku": "MOD-00005",
+      "nom": "Foulard naturel en cuir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 22
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00010",
+      "nom": "Ensemble enfant turquoise",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 19
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00012",
+      "nom": "Babouches en cuir blanc",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 16
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00014",
+      "nom": "Chemise bordeaux en soie",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00033",
+      "nom": "Foulard beige en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bordeaux",
+          "stock": 24
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00050",
+      "nom": "Ensemble enfant bleu",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "naturel",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00051",
+      "nom": "Babouches en cuir blanc",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 22
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00056",
+      "nom": "Pyjama enfant rouge en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "rouge",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00075",
+      "nom": "Sac en cuir ocre",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00084",
+      "nom": "Blouse noir en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 21
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00089",
+      "nom": "Blouse ocre en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 21
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00093",
+      "nom": "Baskets turquoise",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00096",
+      "nom": "Babouches en cuir noir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00100",
+      "nom": "Pyjama enfant beige en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 25
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00122",
+      "nom": "Blouse turquoise en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "turquoise",
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00138",
+      "nom": "Sandales vert",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00140",
+      "nom": "Jebba traditionnelle vert",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 21
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00143",
+      "nom": "Sac en cuir rouge",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00163",
+      "nom": "Foulard turquoise en soie",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "turquoise",
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00180",
+      "nom": "Sandales rouge",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00184",
+      "nom": "Robe rouge en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bordeaux",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00187",
+      "nom": "Chemise beige en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00189",
+      "nom": "Chéchia traditionnelle bordeaux",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00200",
+      "nom": "Jebba traditionnelle beige",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "naturel",
+          "stock": 20
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00214",
+      "nom": "Sandales blanc",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "rouge",
+          "stock": 24
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00233",
+      "nom": "Baskets bleu",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bordeaux",
+          "stock": 19
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00237",
+      "nom": "Blouse bordeaux en soie",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bordeaux",
+          "stock": 16
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00266",
+      "nom": "Jebba brodée rouge",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00269",
+      "nom": "Chéchia traditionnelle naturel",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 25
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00276",
+      "nom": "Pull beige en cuir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00296",
+      "nom": "Jebba brodée turquoise",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bordeaux",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00302",
+      "nom": "Pull turquoise en viscose",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "naturel",
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00311",
+      "nom": "Baskets noir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00337",
+      "nom": "Pyjama enfant bordeaux en soie",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bordeaux",
+          "stock": 22
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00342",
+      "nom": "Pull vert en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00349",
+      "nom": "Pyjama enfant blanc en viscose",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00375",
+      "nom": "Sac en cuir naturel",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 21
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00382",
+      "nom": "Sandales naturel",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 22
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00383",
+      "nom": "Robe bleu en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "naturel",
+          "stock": 12
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00395",
+      "nom": "Chemise vert en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00399",
+      "nom": "Pull vert en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 20
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00404",
+      "nom": "Sac en cuir beige",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00412",
+      "nom": "Ensemble enfant beige",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00415",
+      "nom": "Pull beige en viscose",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00418",
+      "nom": "Pull vert en soie",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 24
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00425",
+      "nom": "Chemise rouge en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 15
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00445",
+      "nom": "Jebba brodée vert",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 14
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00459",
+      "nom": "Robe noir en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00462",
+      "nom": "Robe noir en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 25
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00471",
+      "nom": "Chemise turquoise en soie",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00487",
+      "nom": "Blouse bleu en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00492",
+      "nom": "Chéchia traditionnelle turquoise",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "turquoise",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00495",
+      "nom": "Jebba traditionnelle naturel",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "rouge",
+          "stock": 24
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00502",
+      "nom": "Jebba traditionnelle beige",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "turquoise",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00507",
+      "nom": "Ensemble enfant noir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 9
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00517",
+      "nom": "Babouches en cuir naturel",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 21
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00533",
+      "nom": "Jebba traditionnelle naturel",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "naturel",
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00534",
+      "nom": "Babouches en cuir rouge",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 12
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00538",
+      "nom": "Jebba traditionnelle bordeaux",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 23
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00539",
+      "nom": "Foulard turquoise en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "rouge",
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00545",
+      "nom": "Chemise bordeaux en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 9
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00547",
+      "nom": "Chemise noir en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 15
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00556",
+      "nom": "Jebba traditionnelle bleu",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "naturel",
+          "stock": 14
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00560",
+      "nom": "Pull bleu en soie",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00581",
+      "nom": "Sac en cuir vert",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 20
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00586",
+      "nom": "Pyjama enfant noir en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00598",
+      "nom": "Jebba brodée blanc",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 23
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00607",
+      "nom": "Foulard vert en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00617",
+      "nom": "Robe rouge en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00620",
+      "nom": "Ensemble enfant beige",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00624",
+      "nom": "Pyjama enfant naturel en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00628",
+      "nom": "Baskets noir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00629",
+      "nom": "Foulard beige en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "vert",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00654",
+      "nom": "Robe beige en cuir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "noir",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00655",
+      "nom": "Chéchia traditionnelle bleu",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "rouge",
+          "stock": 15
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00658",
+      "nom": "Jebba brodée bordeaux",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00679",
+      "nom": "Chemise vert en cuir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 22
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00687",
+      "nom": "Sandales ocre",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bordeaux",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00690",
+      "nom": "Pyjama enfant ocre en cuir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00694",
+      "nom": "Robe rouge en soie",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 21
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00697",
+      "nom": "Sandales noir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "turquoise",
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00703",
+      "nom": "Sac en cuir noir",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00752",
+      "nom": "Jebba traditionnelle ocre",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00756",
+      "nom": "Ensemble enfant beige",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "turquoise",
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00761",
+      "nom": "Blouse noir en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "rouge",
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00763",
+      "nom": "Pyjama enfant beige en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "beige",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00765",
+      "nom": "Baskets turquoise",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "turquoise",
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00775",
+      "nom": "Foulard turquoise en coton",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00781",
+      "nom": "Pull vert en viscose",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "ocre",
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00785",
+      "nom": "Sac en cuir ocre",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 25
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00786",
+      "nom": "Foulard vert en laine",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 14
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00791",
+      "nom": "Blouse blanc en lin",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "bleu",
+          "stock": 19
+        }
+      ]
+    },
+    {
+      "sku": "MOD-00799",
+      "nom": "Babouches en cuir bordeaux",
+      "variantes": [
+        {
+          "taille": "XL",
+          "couleur": "blanc",
+          "stock": 22
+        }
+      ]
+    }
+  ],
+  "R6": 55,
+  "R7": 516,
+  "R8": [
+    {
+      "sku": "ART-00054",
+      "nom": "Kilim tissé main naturel 160x230 cm",
+      "prix": 221
+    },
+    {
+      "sku": "ART-00167",
+      "nom": "Kilim tissé main beige 160x230 cm",
+      "prix": 1033
+    },
+    {
+      "sku": "ART-00230",
+      "nom": "Kilim tissé main bordeaux 200x300 cm",
+      "prix": 812
+    },
+    {
+      "sku": "ART-00252",
+      "nom": "Kilim tissé main vert 80x150 cm",
+      "prix": 1161
+    },
+    {
+      "sku": "ART-00423",
+      "nom": "Kilim tissé main ocre 160x230 cm",
+      "prix": 1080
+    },
+    {
+      "sku": "ART-00524",
+      "nom": "Kilim tissé main noir 200x300 cm",
+      "prix": 264
+    },
+    {
+      "sku": "ART-00526",
+      "nom": "Kilim tissé main turquoise 80x150 cm",
+      "prix": 1197
+    },
+    {
+      "sku": "ART-00579",
+      "nom": "Kilim tissé main vert 80x150 cm",
+      "prix": 255
+    },
+    {
+      "sku": "ART-00593",
+      "nom": "Kilim tissé main noir 120x180 cm",
+      "prix": 259
+    },
+    {
+      "sku": "ART-00700",
+      "nom": "Kilim tissé main rouge 80x150 cm",
+      "prix": 982
+    },
+    {
+      "sku": "ART-00720",
+      "nom": "Kilim tissé main turquoise 160x230 cm",
+      "prix": 303
+    },
+    {
+      "sku": "ART-00754",
+      "nom": "Kilim tissé main bleu 120x180 cm",
+      "prix": 468
+    },
+    {
+      "sku": "ART-00770",
+      "nom": "Kilim tissé main rouge 80x150 cm",
+      "prix": 904
+    }
+  ],
+  "R9": 1174,
+  "R10": [
+    {
+      "_id": "C00428",
+      "prenom": "Aziz",
+      "nom": "Gharbi",
+      "fidelite": {
+        "points": 4136
+      }
+    },
+    {
+      "_id": "C00182",
+      "prenom": "Amira",
+      "nom": "Ben Ali",
+      "fidelite": {
+        "points": 3045
+      }
+    },
+    {
+      "_id": "C01278",
+      "prenom": "Rania",
+      "nom": "Masmoudi",
+      "fidelite": {
+        "points": 3029
+      }
+    },
+    {
+      "_id": "C01177",
+      "prenom": "Nadia",
+      "nom": "Trabelsi",
+      "fidelite": {
+        "points": 2417
+      }
+    },
+    {
+      "_id": "C01495",
+      "prenom": "Amine",
+      "nom": "Dridi",
+      "fidelite": {
+        "points": 2308
+      }
+    }
+  ],
+  "U1": {
+    "acknowledged": true,
+    "insertedId": null,
+    "matchedCount": 13,
+    "modifiedCount": 13,
+    "upsertedCount": 0
+  },
+  "U2": {
+    "acknowledged": true,
+    "insertedId": null,
+    "matchedCount": 72,
+    "modifiedCount": 72,
+    "upsertedCount": 0
+  },
+  "U3": {
+    "acknowledged": true,
+    "insertedId": null,
+    "matchedCount": 335,
+    "modifiedCount": 335,
+    "upsertedCount": 0
+  },
+  "U4": {
+    "acknowledged": true,
+    "insertedId": "V061",
+    "matchedCount": 0,
+    "modifiedCount": 0,
+    "upsertedCount": 1
+  },
+  "U5": {
+    "acknowledged": true,
+    "insertedId": null,
+    "matchedCount": 81,
+    "modifiedCount": 81,
+    "upsertedCount": 0
+  },
+  "U6": {
+    "sku": "MOD-00005",
+    "acknowledged": true,
+    "insertedId": null,
+    "matchedCount": 1,
+    "modifiedCount": 1,
+    "upsertedCount": 0
+  },
+  "A1": [
+    {
+      "_id": "Alimentation",
+      "nombre": 117,
+      "prix_moyen": 36.49900854700855
+    },
+    {
+      "_id": "Artisanat",
+      "nombre": 130,
+      "prix_moyen": 326.32307692307694
+    },
+    {
+      "_id": "Beauté",
+      "nombre": 105,
+      "prix_moyen": 88.42989523809523
+    },
+    {
+      "_id": "Maison",
+      "nombre": 114,
+      "prix_moyen": 157.89473684210526
+    },
+    {
+      "_id": "Mode",
+      "nombre": 195,
+      "prix_moyen": 163.96923076923076
+    },
+    {
+      "_id": "Électronique",
+      "nombre": 139,
+      "prix_moyen": 1332.0964028776978
+    }
+  ],
+  "A2": [
+    {
+      "_id": 1,
+      "ca": 66750.689
+    },
+    {
+      "_id": 2,
+      "ca": 56185.205
+    },
+    {
+      "_id": 3,
+      "ca": 166188.309
+    },
+    {
+      "_id": 4,
+      "ca": 156878.729
+    },
+    {
+      "_id": 5,
+      "ca": 86690.905
+    },
+    {
+      "_id": 6,
+      "ca": 90163.432
+    },
+    {
+      "_id": 7,
+      "ca": 108592.908
+    },
+    {
+      "_id": 8,
+      "ca": 131131.669
+    },
+    {
+      "_id": 9,
+      "ca": 100688.122
+    },
+    {
+      "_id": 10,
+      "ca": 150967.594
+    },
+    {
+      "_id": 11,
+      "ca": 141763.799
+    },
+    {
+      "_id": 12,
+      "ca": 441009.284
+    }
+  ],
+  "A3": [
+    {
+      "_id": "ALI-00470",
+      "nom": "Dattes Deglet Nour 250 g",
+      "quantite": 58
+    },
+    {
+      "_id": "BEA-00465",
+      "nom": "Savon noir à l'eucalyptus 2 kg",
+      "quantite": 57
+    },
+    {
+      "_id": "ALI-00021",
+      "nom": "Coffret de dattes fourrées 500 g",
+      "quantite": 54
+    },
+    {
+      "_id": "MOD-00492",
+      "nom": "Chéchia traditionnelle turquoise",
+      "quantite": 54
+    },
+    {
+      "_id": "BEA-00482",
+      "nom": "Masque au ghassoul 500 g",
+      "quantite": 53
+    },
+    {
+      "_id": "ELE-00132",
+      "nom": "Chargeur rapide Ugreen Air8W",
+      "quantite": 53
+    },
+    {
+      "_id": "MAI-00274",
+      "nom": "Fouta de hammam blanc",
+      "quantite": 51
+    },
+    {
+      "_id": "ALI-00137",
+      "nom": "Coffret de dattes fourrées 1 kg",
+      "quantite": 50
+    },
+    {
+      "_id": "ALI-00260",
+      "nom": "Makroudh de Kairouan 2 kg",
+      "quantite": 50
+    },
+    {
+      "_id": "ALI-00419",
+      "nom": "Thon à l'huile d'olive 500 g",
+      "quantite": 49
+    }
+  ],
+  "A4": [
+    {
+      "_id": "V055",
+      "ca": 246055.9,
+      "nom": "Atelier Chaabane",
+      "commission": 24605.59
+    },
+    {
+      "_id": "V056",
+      "ca": 240484.45,
+      "nom": "Souk Sousse",
+      "commission": 19238.756
+    },
+    {
+      "_id": "V003",
+      "ca": 202888.37900000002,
+      "nom": "Comptoir Gharbi",
+      "commission": 30433.25685
+    },
+    {
+      "_id": "V023",
+      "ca": 202259.8,
+      "nom": "Les Trésors de Nabeul",
+      "commission": 20225.98
+    },
+    {
+      "_id": "V010",
+      "ca": 181046.45,
+      "nom": "Les Trésors de Sfax",
+      "commission": 14483.716
+    }
+  ],
+  "A5": [
+    {
+      "_id": "argent",
+      "panier_moyen": 426.5876335847559
+    },
+    {
+      "_id": "bronze",
+      "panier_moyen": 203.31626597402595
+    },
+    {
+      "_id": "or",
+      "panier_moyen": 1045.4142219409282
+    }
+  ],
+  "A6": [
+    {
+      "_id": "Alimentation",
+      "moyenne": 3.863028953229399,
+      "avis": 898
+    },
+    {
+      "_id": "Artisanat",
+      "moyenne": 3.8986842105263158,
+      "avis": 760
+    },
+    {
+      "_id": "Beauté",
+      "moyenne": 3.9345156889495225,
+      "avis": 733
+    },
+    {
+      "_id": "Maison",
+      "moyenne": 3.8675213675213675,
+      "avis": 702
+    },
+    {
+      "_id": "Mode",
+      "moyenne": 3.847148288973384,
+      "avis": 1315
+    },
+    {
+      "_id": "Électronique",
+      "moyenne": 3.795608108108108,
+      "avis": 592
+    }
+  ],
+  "A7": [
+    {
+      "_id": "Aramex",
+      "jours": 4.730838323353294
+    },
+    {
+      "_id": "First Delivery",
+      "jours": 5.534775171065493
+    },
+    {
+      "_id": "Intigo",
+      "jours": 6.069261477045908
+    },
+    {
+      "_id": "Rapid-Poste",
+      "jours": 7.855992085924251
+    }
+  ],
+  "A8": [
+    {
+      "_id": 0,
+      "count": 223
+    },
+    {
+      "_id": 50,
+      "count": 176
+    },
+    {
+      "_id": 100,
+      "count": 177
+    },
+    {
+      "_id": 250,
+      "count": 107
+    },
+    {
+      "_id": 500,
+      "count": 45
+    },
+    {
+      "_id": "1000 et plus",
+      "count": 72
+    }
+  ],
+  "A9": [
+    {
+      "total": [
+        {
+          "nombre": 247
+        }
+      ],
+      "categories": [
+        {
+          "_id": "Mode",
+          "count": 65
+        },
+        {
+          "_id": "Artisanat",
+          "count": 59
+        },
+        {
+          "_id": "Alimentation",
+          "count": 47
+        },
+        {
+          "_id": "Maison",
+          "count": 44
+        },
+        {
+          "_id": "Beauté",
+          "count": 32
+        }
+      ],
+      "prix": [
+        {
+          "_id": 0,
+          "count": 74
+        },
+        {
+          "_id": 50,
+          "count": 62
+        },
+        {
+          "_id": 100,
+          "count": 60
+        },
+        {
+          "_id": 250,
+          "count": 36
+        },
+        {
+          "_id": 500,
+          "count": 9
+        },
+        {
+          "_id": "1000 et plus",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "A10": [
+    {
+      "nombre": 48
+    }
+  ],
+  "A11": [
+    {
+      "_id": "paiement_a_la_livraison",
+      "total": 3969,
+      "annulees": 755,
+      "taux_pct": 19.022423784328545
+    },
+    {
+      "_id": "virement",
+      "total": 2007,
+      "annulees": 157,
+      "taux_pct": 7.8226208271051325
+    },
+    {
+      "_id": "e-dinar",
+      "total": 2019,
+      "annulees": 155,
+      "taux_pct": 7.677067855373948
+    },
+    {
+      "_id": "carte_bancaire",
+      "total": 2005,
+      "annulees": 153,
+      "taux_pct": 7.630922693266832
+    }
+  ],
+  "A12": [],
+  "A13": [
+    {
+      "_id": 4,
+      "commandes": 1518
+    },
+    {
+      "_id": 12,
+      "commandes": 1461
+    },
+    {
+      "_id": 3,
+      "commandes": 1396
+    }
+  ]
+}
