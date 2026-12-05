@@ -1,0 +1,3 @@
+OK · Catalogue, texte, fiche/avis, espace client, statistiques JSON/SVG, validations 400/404.
+OK · Deux achats concurrents de la dernière taille M : un HTTP 201 et un HTTP 409. Stocks final et variante : 0.
+OK · Échec sur la seconde ligne : transaction annulée. Rejeu de la demande gagnante : HTTP 200, une seule commande.

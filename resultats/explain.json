@@ -1,0 +1,683 @@
+{
+  "catalogue": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "medina.produits",
+      "indexFilterSet": false,
+      "parsedQuery": {
+        "$and": [
+          {
+            "actif": {
+              "$eq": true
+            }
+          },
+          {
+            "categorie": {
+              "$eq": "Artisanat"
+            }
+          }
+        ]
+      },
+      "queryHash": "BF40328F",
+      "planCacheKey": "6F593B27",
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+        "stage": "LIMIT",
+        "limitAmount": 10,
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "actif": 1,
+              "categorie": 1,
+              "prix": 1,
+              "_id": 1
+            },
+            "indexName": "actif_1_categorie_1_prix_1__id_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "actif": [],
+              "categorie": [],
+              "prix": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "actif": [
+                "[true, true]"
+              ],
+              "categorie": [
+                "[\"Artisanat\", \"Artisanat\"]"
+              ],
+              "prix": [
+                "[MinKey, MaxKey]"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": [
+        {
+          "stage": "LIMIT",
+          "limitAmount": 10,
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "categorie": {
+                "$eq": "Artisanat"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "actif": 1,
+                "prix": 1,
+                "_id": 1
+              },
+              "indexName": "actif_1_prix_1__id_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "actif": [],
+                "prix": [],
+                "_id": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "actif": [
+                  "[true, true]"
+                ],
+                "prix": [
+                  "[MinKey, MaxKey]"
+                ],
+                "_id": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 10,
+      "executionTimeMillis": 5,
+      "totalKeysExamined": 10,
+      "totalDocsExamined": 10,
+      "executionStages": {
+        "stage": "LIMIT",
+        "nReturned": 10,
+        "executionTimeMillisEstimate": 0,
+        "works": 11,
+        "advanced": 10,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "limitAmount": 10,
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 10,
+          "executionTimeMillisEstimate": 0,
+          "works": 10,
+          "advanced": 10,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "docsExamined": 10,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 10,
+            "executionTimeMillisEstimate": 0,
+            "works": 10,
+            "advanced": 10,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 0,
+            "keyPattern": {
+              "actif": 1,
+              "categorie": 1,
+              "prix": 1,
+              "_id": 1
+            },
+            "indexName": "actif_1_categorie_1_prix_1__id_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "actif": [],
+              "categorie": [],
+              "prix": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "actif": [
+                "[true, true]"
+              ],
+              "categorie": [
+                "[\"Artisanat\", \"Artisanat\"]"
+              ],
+              "prix": [
+                "[MinKey, MaxKey]"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            },
+            "keysExamined": 10,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "command": {
+      "find": "produits",
+      "filter": {
+        "actif": true,
+        "categorie": "Artisanat"
+      },
+      "sort": {
+        "prix": 1,
+        "_id": 1
+      },
+      "limit": 10,
+      "$db": "medina"
+    },
+    "serverInfo": {
+      "host": "f71b732a38b7",
+      "port": 27018,
+      "version": "7.0.14",
+      "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted"
+    },
+    "ok": 1,
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": {
+          "t": 1796422936,
+          "i": 503
+        }
+      },
+      "signature": {
+        "hash": {
+          "$binary": {
+            "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "subType": "00"
+          }
+        },
+        "keyId": 0
+      }
+    },
+    "operationTime": {
+      "$timestamp": {
+        "t": 1796422936,
+        "i": 503
+      }
+    }
+  },
+  "client": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "medina.commandes",
+      "indexFilterSet": false,
+      "parsedQuery": {
+        "client_id": {
+          "$eq": "C01512"
+        }
+      },
+      "queryHash": "8C8D6B1C",
+      "planCacheKey": "02329E25",
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+        "stage": "LIMIT",
+        "limitAmount": 10,
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "client_id": 1,
+              "date_commande": -1,
+              "_id": 1
+            },
+            "indexName": "client_id_1_date_commande_-1__id_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "client_id": [],
+              "date_commande": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "client_id": [
+                "[\"C01512\", \"C01512\"]"
+              ],
+              "date_commande": [
+                "[MaxKey, MinKey]"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 7,
+      "executionTimeMillis": 1,
+      "totalKeysExamined": 7,
+      "totalDocsExamined": 7,
+      "executionStages": {
+        "stage": "LIMIT",
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 0,
+        "works": 8,
+        "advanced": 7,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "limitAmount": 10,
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 7,
+          "executionTimeMillisEstimate": 0,
+          "works": 8,
+          "advanced": 7,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 7,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 7,
+            "executionTimeMillisEstimate": 0,
+            "works": 8,
+            "advanced": 7,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "client_id": 1,
+              "date_commande": -1,
+              "_id": 1
+            },
+            "indexName": "client_id_1_date_commande_-1__id_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "client_id": [],
+              "date_commande": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "client_id": [
+                "[\"C01512\", \"C01512\"]"
+              ],
+              "date_commande": [
+                "[MaxKey, MinKey]"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            },
+            "keysExamined": 7,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "command": {
+      "find": "commandes",
+      "filter": {
+        "client_id": "C01512"
+      },
+      "sort": {
+        "date_commande": -1,
+        "_id": 1
+      },
+      "limit": 10,
+      "$db": "medina"
+    },
+    "serverInfo": {
+      "host": "f71b732a38b7",
+      "port": 27018,
+      "version": "7.0.14",
+      "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted"
+    },
+    "ok": 1,
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": {
+          "t": 1796422936,
+          "i": 503
+        }
+      },
+      "signature": {
+        "hash": {
+          "$binary": {
+            "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "subType": "00"
+          }
+        },
+        "keyId": 0
+      }
+    },
+    "operationTime": {
+      "$timestamp": {
+        "t": 1796422936,
+        "i": 503
+      }
+    }
+  },
+  "texte": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "medina.produits",
+      "indexFilterSet": false,
+      "parsedQuery": {
+        "$text": {
+          "$search": "kilim",
+          "$language": "french",
+          "$caseSensitive": false,
+          "$diacriticSensitive": false
+        }
+      },
+      "queryHash": "E3CC56CF",
+      "planCacheKey": "7A84F430",
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "transformBy": {
+          "score": {
+            "$meta": "textScore"
+          }
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "$computed0": {
+              "$meta": "textScore"
+            }
+          },
+          "memLimit": 104857600,
+          "type": "default",
+          "inputStage": {
+            "stage": "TEXT_MATCH",
+            "indexPrefix": {},
+            "indexName": "recherche_fr",
+            "parsedTextQuery": {
+              "terms": [
+                "kilim"
+              ],
+              "negatedTerms": [],
+              "phrases": [],
+              "negatedPhrases": []
+            },
+            "textIndexVersion": 3,
+            "inputStage": {
+              "stage": "TEXT_OR",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "_fts": "text",
+                  "_ftsx": 1
+                },
+                "indexName": "recherche_fr",
+                "isMultiKey": true,
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "backward",
+                "indexBounds": {}
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 13,
+      "executionTimeMillis": 1,
+      "totalKeysExamined": 13,
+      "totalDocsExamined": 13,
+      "executionStages": {
+        "stage": "PROJECTION_DEFAULT",
+        "nReturned": 13,
+        "executionTimeMillisEstimate": 1,
+        "works": 43,
+        "advanced": 13,
+        "needTime": 29,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "score": {
+            "$meta": "textScore"
+          }
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "nReturned": 13,
+          "executionTimeMillisEstimate": 1,
+          "works": 43,
+          "advanced": 13,
+          "needTime": 29,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "sortPattern": {
+            "$computed0": {
+              "$meta": "textScore"
+            }
+          },
+          "memLimit": 104857600,
+          "type": "default",
+          "totalDataSizeSorted": 10892,
+          "usedDisk": false,
+          "spills": 0,
+          "spilledDataStorageSize": 0,
+          "inputStage": {
+            "stage": "TEXT_MATCH",
+            "nReturned": 13,
+            "executionTimeMillisEstimate": 1,
+            "works": 29,
+            "advanced": 13,
+            "needTime": 15,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "indexPrefix": {},
+            "indexName": "recherche_fr",
+            "parsedTextQuery": {
+              "terms": [
+                "kilim"
+              ],
+              "negatedTerms": [],
+              "phrases": [],
+              "negatedPhrases": []
+            },
+            "textIndexVersion": 3,
+            "docsRejected": 0,
+            "inputStage": {
+              "stage": "TEXT_OR",
+              "nReturned": 13,
+              "executionTimeMillisEstimate": 1,
+              "works": 29,
+              "advanced": 13,
+              "needTime": 15,
+              "needYield": 0,
+              "saveState": 0,
+              "restoreState": 0,
+              "isEOF": 1,
+              "docsExamined": 13,
+              "inputStage": {
+                "stage": "IXSCAN",
+                "nReturned": 13,
+                "executionTimeMillisEstimate": 1,
+                "works": 14,
+                "advanced": 13,
+                "needTime": 0,
+                "needYield": 0,
+                "saveState": 0,
+                "restoreState": 0,
+                "isEOF": 1,
+                "keyPattern": {
+                  "_fts": "text",
+                  "_ftsx": 1
+                },
+                "indexName": "recherche_fr",
+                "isMultiKey": true,
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "backward",
+                "indexBounds": {},
+                "keysExamined": 13,
+                "seeks": 1,
+                "dupsTested": 13,
+                "dupsDropped": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "command": {
+      "find": "produits",
+      "filter": {
+        "$text": {
+          "$search": "kilim"
+        }
+      },
+      "sort": {
+        "score": {
+          "$meta": "textScore"
+        }
+      },
+      "projection": {
+        "score": {
+          "$meta": "textScore"
+        }
+      },
+      "$db": "medina"
+    },
+    "serverInfo": {
+      "host": "f71b732a38b7",
+      "port": 27018,
+      "version": "7.0.14",
+      "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted"
+    },
+    "ok": 1,
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": {
+          "t": 1796422936,
+          "i": 503
+        }
+      },
+      "signature": {
+        "hash": {
+          "$binary": {
+            "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "subType": "00"
+          }
+        },
+        "keyId": 0
+      }
+    },
+    "operationTime": {
+      "$timestamp": {
+        "t": 1796422936,
+        "i": 503
+      }
+    }
+  }
+}

@@ -1,0 +1,458 @@
+vendeurs 60
+[
+  {
+    _id: '_id',
+    presents: 60,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'adresse',
+    presents: 60,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'categories',
+    presents: 60,
+    types: [
+      'array'
+    ]
+  },
+  {
+    _id: 'certifie',
+    presents: 60,
+    types: [
+      'bool'
+    ]
+  },
+  {
+    _id: 'contact',
+    presents: 60,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'date_inscription',
+    presents: 60,
+    types: [
+      'date'
+    ]
+  },
+  {
+    _id: 'nom_boutique',
+    presents: 60,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'reseaux_sociaux',
+    presents: 17,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'taux_commission',
+    presents: 60,
+    types: [
+      'double'
+    ]
+  }
+]
+produits 800
+[
+  {
+    _id: '_id',
+    presents: 800,
+    types: [
+      'objectId'
+    ]
+  },
+  {
+    _id: 'actif',
+    presents: 800,
+    types: [
+      'bool'
+    ]
+  },
+  {
+    _id: 'caracteristiques',
+    presents: 800,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'categorie',
+    presents: 800,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'date_ajout',
+    presents: 800,
+    types: [
+      'date'
+    ]
+  },
+  {
+    _id: 'description',
+    presents: 800,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'evaluation',
+    presents: 800,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'images',
+    presents: 413,
+    types: [
+      'array'
+    ]
+  },
+  {
+    _id: 'nom',
+    presents: 800,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'prix',
+    presents: 800,
+    types: [
+      'double',
+      'string'
+    ]
+  },
+  {
+    _id: 'promotion',
+    presents: 194,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'sku',
+    presents: 800,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'sous_categorie',
+    presents: 800,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'stock',
+    presents: 800,
+    types: [
+      'int'
+    ]
+  },
+  {
+    _id: 'tags',
+    presents: 800,
+    types: [
+      'array'
+    ]
+  },
+  {
+    _id: 'variantes',
+    presents: 195,
+    types: [
+      'array'
+    ]
+  },
+  {
+    _id: 'vendeur_id',
+    presents: 800,
+    types: [
+      'string'
+    ]
+  }
+]
+clients 2001
+[
+  {
+    _id: '_id',
+    presents: 2001,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'adresses',
+    presents: 2001,
+    types: [
+      'array'
+    ]
+  },
+  {
+    _id: 'date_inscription',
+    presents: 2001,
+    types: [
+      'date'
+    ]
+  },
+  {
+    _id: 'date_naissance',
+    presents: 2001,
+    types: [
+      'date'
+    ]
+  },
+  {
+    _id: 'email',
+    presents: 2001,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'fidelite',
+    presents: 2001,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'nom',
+    presents: 2001,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'preferences',
+    presents: 2001,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'prenom',
+    presents: 2001,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'telephone',
+    presents: 1485,
+    types: [
+      'string'
+    ]
+  }
+]
+commandes 10000
+[
+  {
+    _id: '_id',
+    presents: 10000,
+    types: [
+      'objectId'
+    ]
+  },
+  {
+    _id: 'client_id',
+    presents: 10000,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'code_promo',
+    presents: 1172,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'date_commande',
+    presents: 10000,
+    types: [
+      'date'
+    ]
+  },
+  {
+    _id: 'frais_livraison',
+    presents: 10000,
+    types: [
+      'double'
+    ]
+  },
+  {
+    _id: 'historique_statuts',
+    presents: 10000,
+    types: [
+      'array'
+    ]
+  },
+  {
+    _id: 'lignes',
+    presents: 10000,
+    types: [
+      'array'
+    ]
+  },
+  {
+    _id: 'livraison',
+    presents: 10000,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'montant_total',
+    presents: 10000,
+    types: [
+      'double'
+    ]
+  },
+  {
+    _id: 'numero',
+    presents: 10000,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'paiement',
+    presents: 10000,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'remise',
+    presents: 1172,
+    types: [
+      'double'
+    ]
+  },
+  {
+    _id: 'sous_total',
+    presents: 10000,
+    types: [
+      'double'
+    ]
+  },
+  {
+    _id: 'statut',
+    presents: 10000,
+    types: [
+      'string'
+    ]
+  }
+]
+avis 5000
+[
+  {
+    _id: '_id',
+    presents: 5000,
+    types: [
+      'objectId'
+    ]
+  },
+  {
+    _id: 'achat_verifie',
+    presents: 5000,
+    types: [
+      'bool'
+    ]
+  },
+  {
+    _id: 'client_id',
+    presents: 5000,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'commande_id',
+    presents: 5000,
+    types: [
+      'objectId'
+    ]
+  },
+  {
+    _id: 'commentaire',
+    presents: 5000,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'date',
+    presents: 5000,
+    types: [
+      'date'
+    ]
+  },
+  {
+    _id: 'note',
+    presents: 5000,
+    types: [
+      'int'
+    ]
+  },
+  {
+    _id: 'produit_id',
+    presents: 5000,
+    types: [
+      'objectId'
+    ]
+  },
+  {
+    _id: 'reponse_vendeur',
+    presents: 258,
+    types: [
+      'object'
+    ]
+  },
+  {
+    _id: 'titre',
+    presents: 5000,
+    types: [
+      'string'
+    ]
+  },
+  {
+    _id: 'votes_utiles',
+    presents: 5000,
+    types: [
+      'int'
+    ]
+  }
+]
+{
+  categories: [
+    'Alimentation',
+    'Artisanat',
+    'Beauté',
+    'Maison',
+    'Mode',
+    'Électronique'
+  ],
+  sansTelephone: 516
+}
+Audit avant correction {"prixTexte":6,"stockNegatif":3,"villes":12,"doublons":[{"ids":["C00358","C02001"],"n":2}],"livreesSansDate":5,"totauxIncoherents":3}
+
+Contrôle après corrections (deuxième passage vérifié) :
+prixTexte=0, stockNegatif=0, villes=0, doublons=[], livreesSansDate=0, totauxIncoherents=0
