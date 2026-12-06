@@ -24,7 +24,7 @@ export default function PiedDePage() {
           <ul>
             <li><Link to="/compte">Mes commandes</Link></li>
             <li><Link to="/panier">Mon panier</Link></li>
-            <li><Link to="/tableau-de-bord">Tableau de bord</Link></li>
+            <li><Link to="/tableau-de-bord">Espace vendeur</Link></li>
           </ul>
         </nav>
         <div className="pied__colonne">

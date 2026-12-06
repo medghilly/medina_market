@@ -1,5 +1,5 @@
 // F5 – Espace client : connexion par e-mail seul (pas d'authentification
-// réelle, hors sujet), historique paginé des commandes (index
+// réelle, hors sujet) ou lien vers l'inscription, historique paginé des commandes (index
 // { client_id: 1, date_commande: -1 }) et détail avec suivi du statut.
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -12,6 +12,7 @@ import StatutBadge from '../components/StatutBadge.jsx'
 import DetailCommande from '../components/DetailCommande.jsx'
 import { BandeauErreur, EtatVide, estErreurServeur } from '../components/Etats.jsx'
 import { MESSAGE_COMPTE_INCONNU, MESSAGE_EMAIL_INVALIDE, MESSAGE_HISTORIQUE } from '../utils/erreurs.js'
+import { retourInterne } from '../utils/retour.js'
 
 const EMAIL_VALIDE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // Cliente du jeu de données avec 10 commandes aux statuts variés (C00213).
@@ -23,7 +24,9 @@ function Connexion() {
   const { connecter } = useSession()
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const [email, setEmail] = useState('')
+  const retour = retourInterne(params)
+  // ?email= : adresse déjà saisie sur le formulaire d'inscription.
+  const [email, setEmail] = useState(() => params.get('email') ?? '')
   const [message, setMessage] = useState(null)
   const [erreurServeur, setErreurServeur] = useState(null)
   const [envoi, setEnvoi] = useState(false)
@@ -39,9 +42,8 @@ function Connexion() {
     setErreurServeur(null)
     try {
       connecter(await connexion(saisie))
-      // Retour à l'écran d'origine (par exemple le panier), seulement vers une page interne.
-      const retour = params.get('retour')
-      if (retour?.startsWith('/') && !retour.startsWith('//')) navigate(retour)
+      // Retour à l'écran d'origine (par exemple le panier).
+      if (retour) navigate(retour)
     } catch (err) {
       if (err.status === 404) setMessage(MESSAGE_COMPTE_INCONNU)
       else if (err.status === 400) setMessage(MESSAGE_EMAIL_INVALIDE)
@@ -50,6 +52,12 @@ function Connexion() {
       setEnvoi(false)
     }
   }
+
+  // L'inscription garde l'écran de retour et l'adresse déjà saisie.
+  const suite = new URLSearchParams()
+  if (retour) suite.set('retour', retour)
+  if (EMAIL_VALIDE.test(email.trim())) suite.set('email', email.trim())
+  const lienInscription = `/inscription${suite.toString() ? `?${suite}` : ''}`
 
   return (
     <>
@@ -70,6 +78,9 @@ function Connexion() {
               {envoi ? 'Connexion…' : 'Se connecter'}
             </button>
           </form>
+          <p className="carte-connexion__bas">
+            Pas encore de compte ? <Link to={lienInscription}>Créer un compte</Link>
+          </p>
         </div>
       </div>
     </>
@@ -107,7 +118,7 @@ function Historique({ client }) {
   const liste = commandes.donnees
   // Commande affichée en détail : celle choisie, sinon la première de la page.
   const choisie = url.get('commande') ?? liste?.resultats[0]?.numero ?? null
-  const detail = useRequete(() => (choisie ? getCommande(choisie) : null), [choisie])
+  const detail = useRequete(() => (choisie ? getCommande(client._id, choisie) : null), [client._id, choisie])
   const refDetail = useRef(null)
 
   function voir(numero) {

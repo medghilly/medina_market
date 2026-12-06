@@ -11,17 +11,20 @@ import commandesJeu from './commandes.json'
 import tableau from './dashboard.json'
 import { ApiError } from '../client.js'
 
-// État modifiable de la base fictive (stocks décrémentés, commandes passées),
-// gardé dans le localStorage (clé « mm.mock ») pour survivre à un
+// État modifiable de la base fictive (stocks décrémentés, commandes passées,
+// comptes créés), gardé dans le localStorage (clé « mm.mock ») pour survivre à un
 // rechargement. Supprimer cette clé remet les données fictives à zéro.
 const CLE_ETAT = 'mm.mock'
 const etat = (() => {
-  try { return JSON.parse(localStorage.getItem(CLE_ETAT)) ?? { stocks: {}, commandes: [] } } catch { return { stocks: {}, commandes: [] } }
+  let lu = null
+  try { lu = JSON.parse(localStorage.getItem(CLE_ETAT)) } catch { /* état illisible : on repart de zéro */ }
+  return { stocks: {}, commandes: [], clients: [], ...lu }
 })()
 for (const [id, s] of Object.entries(etat.stocks)) {
   const p = produits.find((x) => x._id === id)
   if (p) { p.stock = s.stock; if (s.variantes) p.variantes = s.variantes }
 }
+clients.push(...etat.clients)
 const sauver = () => localStorage.setItem(CLE_ETAT, JSON.stringify(etat))
 
 const attendre = (ms = 250) => new Promise((r) => setTimeout(r, ms))
@@ -153,7 +156,8 @@ export async function getProduit(id) {
   await attendre()
   const { vendeur_id: vendeurId, ...p } = trouverProduit(id)
   const v = vendeurs.find((x) => x._id === vendeurId)
-  return { ...p, vendeur: v ?? { _id: vendeurId, nom_boutique: vendeurId, ville: null, certifie: false } }
+  const vendeur = v ? { _id: v._id, nom_boutique: v.nom_boutique, ville: v.ville, certifie: v.certifie } : null
+  return { ...p, vendeur: vendeur ?? { _id: vendeurId, nom_boutique: vendeurId, ville: null, certifie: false } }
 }
 
 // F3 – GET /produits/:id/avis
@@ -191,6 +195,74 @@ export async function connexion(email) {
   return c
 }
 
+// F5 – POST /clients : inscription, mêmes règles et mêmes erreurs que l'API.
+const GOUVERNORATS = ['Ariana', 'Béja', 'Ben Arous', 'Bizerte', 'Gabès', 'Gafsa', 'Jendouba', 'Kairouan', 'Kasserine',
+  'Kébili', 'La Manouba', 'Le Kef', 'Mahdia', 'Médenine', 'Monastir', 'Nabeul', 'Sfax', 'Sidi Bouzid', 'Siliana',
+  'Sousse', 'Tataouine', 'Tozeur', 'Tunis', 'Zaghouan']
+const CATEGORIES = ['Alimentation', 'Artisanat', 'Beauté', 'Électronique', 'Maison', 'Mode']
+const LIBELLES = ['Domicile', 'Travail', 'Parents']
+const CHAMPS_INSCRIPTION = ['prenom', 'nom', 'email', 'adresse', 'date_naissance', 'telephone', 'newsletter', 'categories']
+const CHAMPS_ADRESSE = ['libelle', 'rue', 'ville', 'gouvernorat', 'code_postal']
+
+function texteSaisi(valeur, champ, min, max) {
+  if (typeof valeur !== 'string') throw invalide(`${champ} doit être une chaîne de caractères.`, champ)
+  const propre = valeur.split(/\s+/).filter(Boolean).join(' ')
+  if (propre.length < min || valeur.length > max) throw invalide(`${champ} : entre ${min} et ${max} caractères.`, champ)
+  return propre
+}
+
+export async function inscription(corps) {
+  await attendre(400)
+  if (!corps || typeof corps !== 'object') throw invalide('Corps de requête invalide.')
+  const inconnu = Object.keys(corps).find((k) => !CHAMPS_INSCRIPTION.includes(k))
+  if (inconnu) throw invalide(`${inconnu} : champ non autorisé.`, inconnu)
+  const prenom = texteSaisi(corps.prenom, 'prenom', 1, 50)
+  const nom = texteSaisi(corps.nom, 'nom', 1, 50)
+  if (typeof corps.email !== 'string') throw invalide('email doit être une chaîne de caractères.', 'email')
+  const email = corps.email.trim().toLowerCase()
+  if (!EMAIL_VALIDE.test(email)) throw invalide('Adresse e-mail invalide.', 'email')
+  const a = corps.adresse
+  if (!a || typeof a !== 'object') throw invalide('adresse obligatoire.', 'adresse')
+  const inconnuAdresse = Object.keys(a).find((k) => !CHAMPS_ADRESSE.includes(k))
+  if (inconnuAdresse) throw invalide(`${inconnuAdresse} : champ non autorisé.`, inconnuAdresse)
+  const libelle = a.libelle ?? 'Domicile'
+  if (!LIBELLES.includes(libelle)) throw invalide('Libellé : Domicile, Travail ou Parents.', 'libelle')
+  const rue = texteSaisi(a.rue, 'rue', 3, 120)
+  const ville = texteSaisi(a.ville, 'ville', 2, 60)
+  if (!GOUVERNORATS.includes(a.gouvernorat)) throw invalide('Gouvernorat inconnu.', 'gouvernorat')
+  if (typeof a.code_postal !== 'string' || !/^\d{4}$/.test(a.code_postal)) throw invalide('Code postal : 4 chiffres.', 'code_postal')
+  if (corps.date_naissance != null) {
+    const d = new Date(`${corps.date_naissance}T00:00:00Z`)
+    const majorite = new Date()
+    majorite.setUTCFullYear(majorite.getUTCFullYear() - 18)
+    if (Number.isNaN(d.getTime()) || d < new Date('1900-01-01T00:00:00Z') || d > majorite) {
+      throw invalide('Il faut avoir au moins 18 ans.', 'date_naissance')
+    }
+  }
+  if (corps.telephone != null && (typeof corps.telephone !== 'string' ||
+      (corps.telephone.trim() && !/^(\+216)?\d{8}$/.test(corps.telephone.replace(/[\s.-]/g, ''))))) {
+    throw invalide('Téléphone : 8 chiffres, par exemple 20 123 456.', 'telephone')
+  }
+  if (corps.newsletter != null && typeof corps.newsletter !== 'boolean') throw invalide('newsletter doit être un booléen.', 'newsletter')
+  if (corps.categories != null && (!Array.isArray(corps.categories) || corps.categories.some((c) => !CATEGORIES.includes(c)))) {
+    throw invalide('Catégorie inconnue.', 'categories')
+  }
+  if (clients.some((c) => c.email === email)) {
+    throw new ApiError(409, 'EMAIL_DEJA_UTILISE', 'Un compte existe déjà avec cette adresse.', { champ: 'email' })
+  }
+  // C02001 (client supprimé comme anomalie en partie 1) n'est pas réattribué.
+  const dernier = Math.max(2001, ...clients.map((c) => Number(c._id.slice(1))))
+  const client = {
+    _id: `C${String(dernier + 1).padStart(5, '0')}`, prenom, nom, email,
+    adresses: [{ libelle, rue, ville, gouvernorat: a.gouvernorat, code_postal: a.code_postal, par_defaut: true }],
+    fidelite: { niveau: 'bronze', points: 0 },
+  }
+  clients.push(client)
+  etat.clients.push(client)
+  sauver()
+  return client
+}
+
 // F5 – GET /clients/:id
 export async function getClient(id) {
   await attendre()
@@ -209,10 +281,22 @@ function remettreEnStock(faits) {
   for (const { p, v, q } of faits) { p.stock += q; if (v) v.stock += q }
 }
 
+const UUID_VALIDE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export async function passerCommande(corps) {
   await attendre(600)
   if (!corps || typeof corps !== 'object') throw invalide('Corps de requête invalide.')
-  const { client_id: clientId, lignes, adresse_index: adresseIndex, paiement_mode: paiementMode } = corps
+  const { reference, client_id: clientId, lignes, adresse_index: adresseIndex, paiement_mode: paiementMode } = corps
+  if (typeof reference !== 'string' || !UUID_VALIDE.test(reference)) throw invalide('reference doit être un UUID.', 'reference')
+  // Même référence : la même demande renvoie la commande déjà créée, une autre est refusée.
+  const numero = `WEB-${reference.toLowerCase()}`
+  const demande = JSON.stringify(corps)
+  const precedente = etat.commandes.find((c) => c.numero === numero)
+  if (precedente) {
+    if (precedente.demande !== demande) throw new ApiError(409, 'REFERENCE_DEJA_UTILISEE', 'Référence déjà utilisée pour une autre demande.')
+    const { demande: __, ...commande } = precedente
+    return commande
+  }
   if (typeof clientId !== 'string') throw invalide('client_id doit être une chaîne de caractères.', 'client_id')
   const client = clients.find((c) => c._id === clientId)
   if (!client) throw new ApiError(404, 'CLIENT_INTROUVABLE', 'Client introuvable.')
@@ -263,7 +347,7 @@ export async function passerCommande(corps) {
   const a = client.adresses[iAdresse]
   const commande = {
     _id: hex24(),
-    numero: `CMD-2026-${String(10001 + etat.commandes.length).padStart(6, '0')}`,
+    numero,
     client_id: clientId,
     date_commande: maintenant,
     statut: 'en_attente',
@@ -275,14 +359,14 @@ export async function passerCommande(corps) {
     paiement: { mode: paiementMode },
     livraison: { adresse: { rue: a.rue, ville: a.ville, gouvernorat: a.gouvernorat, code_postal: a.code_postal } },
   }
-  etat.commandes.push(commande)
+  etat.commandes.push({ ...commande, demande })
   for (const { p } of faits) etat.stocks[p._id] = { stock: p.stock, variantes: p.variantes }
   sauver()
   return commande
 }
 
-// Commandes du jeu de données + commandes passées dans l'interface.
-const toutesCommandes = () => [...etat.commandes, ...commandesJeu]
+// Commandes du jeu de données + commandes passées dans l'interface (sans la demande d'origine).
+const toutesCommandes = () => [...etat.commandes.map(({ demande: __, ...c }) => c), ...commandesJeu]
 
 // F5 – GET /clients/:id/commandes (index { client_id: 1, date_commande: -1 })
 export async function getCommandesClient(id, page = 1, limite = 10) {
@@ -297,36 +381,42 @@ export async function getCommandesClient(id, page = 1, limite = 10) {
   return paginer(liste, page, limite)
 }
 
-// F5 – GET /commandes/:numero
-export async function getCommande(numero) {
+// F5 – GET /clients/:id/commandes/:numero : une commande n'est lue que par son client.
+export async function getCommande(clientId, numero) {
   await attendre()
-  if (typeof numero !== 'string' || !/^CMD-\d{4}-\d{6}$/.test(numero)) throw invalide('Numéro de commande invalide.', 'numero')
-  const c = toutesCommandes().find((x) => x.numero === numero)
-  if (!c) throw new ApiError(404, 'COMMANDE_INTROUVABLE', 'Commande introuvable.')
+  if (typeof clientId !== 'string' || !/^C\d{5}$/.test(clientId)) throw new ApiError(400, 'ID_INVALIDE', 'Identifiant de client invalide.', { champ: 'client_id' })
+  if (typeof numero !== 'string' || numero.length > 60) throw new ApiError(400, 'ID_INVALIDE', 'Numéro de commande invalide.', { champ: 'numero' })
+  const c = toutesCommandes().find((x) => x.numero === numero && x.client_id === clientId)
+  if (!c) throw new ApiError(404, 'COMMANDE_INTROUVABLE', 'Commande introuvable pour ce client.')
   return c
 }
 
-// F6 – Tableau de bord. Les agrégats sont précalculés sur le jeu complet
-// (dashboard.json) avec les définitions de la partie 2 : ils redonnent
-// exactement A2 (CA mensuel 2025) et A6 (notes par catégorie).
-export async function getVendeurs() {
-  await attendre(100)
-  return [...vendeurs].sort((a, b) => a.nom_boutique.localeCompare(b.nom_boutique, 'fr'))
+// F6 – Tableau de bord du vendeur connecté. Les agrégats par vendeur sont
+// précalculés sur le jeu complet (dashboard.json) avec les définitions de la
+// partie 2 (A4 pour le CA, A6 pour les notes).
+export async function connexionVendeur(email) {
+  await attendre()
+  if (typeof email !== 'string') throw invalide('email doit être une chaîne de caractères.', 'email')
+  const e = email.trim().toLowerCase()
+  if (!EMAIL_VALIDE.test(e)) throw invalide('Adresse e-mail invalide.', 'email')
+  const v = vendeurs.find((x) => x.email === e)
+  if (!v) throw new ApiError(404, 'VENDEUR_INTROUVABLE', 'Aucune boutique n’est associée à cette adresse.')
+  // Jeton factice : l'API réelle renvoie un jeton signé (HMAC).
+  return { vendeur: { _id: v._id, nom_boutique: v.nom_boutique, ville: v.ville }, jeton: `mock.${v._id}` }
 }
 
-function perimetre(params = {}) {
+// Boutique du jeton ; sans jeton valide → 401, comme l'API.
+function perimetre(params = {}, jeton) {
+  const vendeur = typeof jeton === 'string' && jeton.startsWith('mock.') ? jeton.slice(5) : ''
+  if (!vendeurs.some((v) => v._id === vendeur)) throw new ApiError(401, 'NON_AUTHENTIFIE', 'Connexion vendeur requise.')
   const annee = String(params.annee ?? 2025)
   if (!tableau.annees.includes(Number(annee))) throw invalide(`annee doit valoir ${tableau.annees.join(', ')}.`, 'annee')
-  const vendeur = params.vendeur_id ?? ''
-  if (vendeur && (typeof vendeur !== 'string' || !vendeurs.some((v) => v._id === vendeur))) {
-    throw new ApiError(404, 'VENDEUR_INTROUVABLE', 'Vendeur introuvable.')
-  }
   return { annee, vendeur }
 }
 
-export async function getResume(params) {
+export async function getResume(params, jeton) {
   await attendre()
-  const { annee, vendeur } = perimetre(params)
+  const { annee, vendeur } = perimetre(params, jeton)
   const r = tableau.resume[vendeur]?.[annee] ?? { chiffre_affaires: 0, nb_commandes: 0 }
   const a = tableau.avis[vendeur] ?? { note_moyenne: null, nb_avis: 0 }
   return {
@@ -336,21 +426,21 @@ export async function getResume(params) {
   }
 }
 
-export async function getCaMensuel(params) {
+export async function getCaMensuel(params, jeton) {
   await attendre()
-  const { annee, vendeur } = perimetre(params)
+  const { annee, vendeur } = perimetre(params, jeton)
   return tableau.mensuel[vendeur]?.[annee] ?? Array.from({ length: 12 }, (_, i) => ({ mois: i + 1, chiffre_affaires: 0, nb_commandes: 0 }))
 }
 
-export async function getTopProduits(params = {}) {
+export async function getTopProduits(params = {}, jeton) {
   await attendre()
-  const { annee, vendeur } = perimetre(params)
+  const { annee, vendeur } = perimetre(params, jeton)
   const limite = entier(params.limite ?? 10, 'limite', 1, 10)
   return (tableau.top[vendeur]?.[annee] ?? []).slice(0, limite)
 }
 
-export async function getNotes(params) {
+export async function getNotes(jeton) {
   await attendre()
-  const { vendeur } = perimetre(params)
+  const { vendeur } = perimetre({}, jeton)
   return tableau.notes[vendeur] ?? []
 }

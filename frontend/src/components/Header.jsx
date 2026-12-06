@@ -23,7 +23,7 @@ export default function Header() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [params] = useSearchParams()
-  const { client, nbArticles } = useSession()
+  const { client, espaceVendeur, nbArticles } = useSession()
 
   // Sur la page de recherche, le champ reprend la recherche en cours.
   const qCourant = pathname === '/recherche' ? params.get('q') ?? '' : ''
@@ -80,10 +80,13 @@ export default function Header() {
         </form>
 
         <nav aria-label="Navigation principale" className="entete__nav">
-          <NavLink to="/tableau-de-bord" className="entete__lien">
-            <Icone><path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-7" /><path d="M21 20H3" /></Icone>
-            <span>Tableau de bord</span>
-          </NavLink>
+          {/* Réservé au vendeur connecté (espace vendeur, lien dans le pied de page). */}
+          {espaceVendeur && (
+            <NavLink to="/tableau-de-bord" className="entete__lien">
+              <Icone><path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-7" /><path d="M21 20H3" /></Icone>
+              <span>Tableau de bord</span>
+            </NavLink>
+          )}
           {client ? (
             <NavLink to="/compte" className="entete__client" title="Mes commandes">
               <span aria-hidden="true" className="entete__initiale">{client.prenom.charAt(0)}</span>
