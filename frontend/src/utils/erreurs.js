@@ -55,16 +55,34 @@ export function messageCommande(e) {
 
 // F5 – Connexion refusée par l'API (400) : même phrase que la vérification de l'écran.
 export const MESSAGE_EMAIL_INVALIDE = 'Saisissez une adresse e-mail valide, par exemple prenom.nom@exemple.tn.'
-export const MESSAGE_COMPTE_INCONNU = 'Aucun compte n’est associé à cette adresse. Vérifiez l’orthographe ou utilisez l’e-mail de votre commande.'
+export const MESSAGE_COMPTE_INCONNU = 'Aucun compte n’est associé à cette adresse. Vérifiez l’orthographe, ou créez un compte ci-dessous.'
+
+// F5 – Inscription : un message par champ, le même pour la vérification de
+// l'écran et pour un refus de l'API (400, details.champ). 409 : e-mail déjà pris.
+export const MESSAGES_INSCRIPTION = {
+  prenom: 'Saisissez votre prénom.',
+  nom: 'Saisissez votre nom.',
+  email: MESSAGE_EMAIL_INVALIDE,
+  telephone: 'Saisissez 8 chiffres, par exemple 20 123 456.',
+  date_naissance: 'Vous devez avoir au moins 18 ans pour créer un compte.',
+  libelle: 'Choisissez Domicile, Travail ou Parents.',
+  rue: 'Saisissez le numéro et la rue, par exemple 12 rue de Marseille.',
+  ville: 'Saisissez votre ville.',
+  gouvernorat: 'Choisissez votre gouvernorat dans la liste.',
+  code_postal: 'Le code postal compte 4 chiffres, par exemple 1000.',
+}
+export const MESSAGE_EMAIL_PRIS = 'Un compte existe déjà avec cette adresse.'
+export const MESSAGE_INSCRIPTION = 'Une information du formulaire est incorrecte. Vérifiez-le, puis réessayez.'
 
 // F5 – Historique d'un client qui n'existe plus (400 ou 404).
 export const MESSAGE_HISTORIQUE = 'Vos commandes ne peuvent pas être affichées : votre compte est introuvable. Déconnectez-vous, puis reconnectez-vous.'
 
-// F6 – Tableau de bord : année ou vendeur refusés (400, 404).
+// F6 – Connexion à l'espace vendeur refusée (400, 404) et session vendeur expirée (401).
+export const MESSAGE_BOUTIQUE_INCONNUE = 'Aucune boutique n’est associée à cette adresse. Utilisez l’e-mail de contact de votre boutique.'
+export const MESSAGE_SESSION_VENDEUR = 'Votre session a expiré. Reconnectez-vous pour voir le tableau de bord.'
+
+// F6 – Tableau de bord : année refusée (400).
 export function messageTableau(e) {
   if (champ(e) === 'annee') return 'Cette année n’est pas disponible. Choisissez 2024, 2025 ou 2026.'
-  if (e.code === 'VENDEUR_INTROUVABLE' || champ(e) === 'vendeur_id' || e.status === 404) {
-    return 'Ce vendeur est introuvable. Choisissez une boutique dans la liste « Périmètre ».'
-  }
-  return 'Ces chiffres ne peuvent pas être affichés. Choisissez un autre périmètre ou une autre année.'
+  return 'Ces chiffres ne peuvent pas être affichés. Choisissez une autre année.'
 }

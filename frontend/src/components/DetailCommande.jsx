@@ -1,4 +1,4 @@
-// Détail d'une commande (GET /commandes/:numero) : lignes recopiées au moment
+// Détail d'une commande (GET /clients/:id/commandes/:numero) : lignes recopiées au moment
 // de l'achat, montants, livraison, paiement et frise construite à partir de
 // historique_statuts.
 import { forwardRef } from 'react'

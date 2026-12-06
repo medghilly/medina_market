@@ -1,3 +1,5 @@
-OK · Catalogue, texte, fiche/avis, espace client, statistiques JSON/SVG, validations 400/404.
+OK · Catalogue, filtres, texte, fiche/avis, espace client, validations 400/404.
+OK · Tableau de bord : 401 sans jeton ou avec un jeton falsifié ; un vendeur ne voit que sa boutique (V048).
 OK · Deux achats concurrents de la dernière taille M : un HTTP 201 et un HTTP 409. Stocks final et variante : 0.
 OK · Échec sur la seconde ligne : transaction annulée. Rejeu de la demande gagnante : HTTP 200, une seule commande.
+OK · Inscription : compte au format de la collection clients, e-mail déjà pris 409 (même en simultané), comptes de test supprimés.

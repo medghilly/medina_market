@@ -1,7 +1,7 @@
 // F4 – Panier et commande. Le corps envoyé à POST /commandes ne contient
 // aucun prix : l'API relit les prix en base et décrémente le stock par une
 // mise à jour conditionnelle (409 si le stock ne suffit plus).
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { passerCommande } from '../api/api.js'
 import { useSession } from '../etat/session.jsx'
@@ -81,6 +81,9 @@ export default function Panier() {
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState(null)
   const [commande, setCommande] = useState(null)
+  // Référence de la commande : la même tant que la demande ne change pas, pour
+  // qu'un nouvel essai (« Réessayer » après une coupure) ne crée pas de doublon.
+  const envoiPrecedent = useRef({ cle: null, reference: null })
 
   const sousTotal = panier.reduce((s, l) => s + prixLigne(l) * l.quantite, 0)
   const livraison = sousTotal >= SEUIL_LIVRAISON_GRATUITE ? 0 : FRAIS_LIVRAISON
@@ -92,13 +95,16 @@ export default function Panier() {
   async function confirmer() {
     setEnvoi(true)
     setErreur(null)
+    const demande = {
+      client_id: client._id,
+      lignes: panier.map((l) => (l.taille ? { produit_id: l.produit_id, quantite: l.quantite, taille: l.taille } : { produit_id: l.produit_id, quantite: l.quantite })),
+      adresse_index: adresse,
+      paiement_mode: paiement,
+    }
+    const cle = JSON.stringify(demande)
+    if (envoiPrecedent.current.cle !== cle) envoiPrecedent.current = { cle, reference: crypto.randomUUID() }
     try {
-      const creee = await passerCommande({
-        client_id: client._id,
-        lignes: panier.map((l) => (l.taille ? { produit_id: l.produit_id, quantite: l.quantite, taille: l.taille } : { produit_id: l.produit_id, quantite: l.quantite })),
-        adresse_index: adresse,
-        paiement_mode: paiement,
-      })
+      const creee = await passerCommande({ reference: envoiPrecedent.current.reference, ...demande })
       vider()
       setCommande(creee)
       window.scrollTo(0, 0)
@@ -187,8 +193,9 @@ export default function Panier() {
               {!client ? (
                 <div className="bloc bloc--colonne">
                   <h2>Connectez-vous pour commander</h2>
-                  <p className="texte-secondaire">Votre panier est conservé. Connectez-vous avec votre e-mail pour choisir l’adresse de livraison et le mode de paiement.</p>
+                  <p className="texte-secondaire">Votre panier est conservé. Connectez-vous avec votre e-mail, ou créez un compte, pour choisir l’adresse de livraison et le mode de paiement.</p>
                   <Link to="/compte?retour=/panier" className="bouton bouton--primaire bouton--grand">Se connecter</Link>
+                  <Link to="/inscription?retour=/panier" className="bouton bouton--contour bouton--grand">Créer un compte</Link>
                 </div>
               ) : (
                 <div className="bloc bloc--colonne bloc--commande">

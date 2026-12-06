@@ -785,6 +785,30 @@ main { flex: 1; }
 .champ--grand { height: 50px; padding: 0 14px; border-radius: 12px; font-size: 15px; }
 .aide { margin: 2px 0 12px; font-size: 13px; color: var(--texte-secondaire); }
 .aide--erreur { color: var(--erreur); font-weight: 600; }
+.carte-connexion__bas { margin: 22px 0 0; padding-top: 20px; border-top: 1px solid var(--bordure); text-align: center; font-size: 14px; }
+.carte-connexion__bas a { font-weight: 600; }
+
+/* Inscription : carte plus large, champs regroupés par thème */
+.carte-connexion--large { max-width: 640px; }
+.carte-connexion--large .alerte p { margin: 0; }
+.formulaire__groupe { border: 0; margin: 0 0 8px; padding: 0; min-width: 0; }
+.formulaire__groupe + .formulaire__groupe { padding-top: 22px; border-top: 1px solid var(--bordure); }
+.formulaire__groupe > legend { float: left; width: 100%; padding: 0; margin-bottom: 16px; font-size: 17px; font-weight: 700; }
+.formulaire__groupe > legend + * { clear: both; }
+.formulaire__ligne { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.formulaire__champ { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin-bottom: 16px; }
+.formulaire__champ .aide { margin: -2px 0 0; }
+.formulaire__libelle, .choix--libelle legend { margin: 0 0 8px; font-weight: 600; font-size: 14px; }
+.formulaire__suite { margin: -8px 0 16px; font-size: 14px; font-weight: 600; }
+.formulaire__puces { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.choix--libelle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+.choix--libelle legend { grid-column: 1 / -1; }
+.obligatoire { color: var(--erreur); }
+.facultatif { font-size: 13px; font-weight: 400; color: var(--texte-secondaire); }
+.carte-connexion .interrupteur__aide { font-weight: 400; }
+@media (max-width: 520px) {
+  .formulaire__ligne, .choix--libelle { grid-template-columns: minmax(0, 1fr); }
+}
 
 .entete-client {
   display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-bottom: 40px;
@@ -890,7 +914,7 @@ main { flex: 1; }
 /* ---------- Tableau de bord ---------- */
 .entete-page--tableau { gap: 16px 24px; }
 .entete-page--tableau .sous-titre-page { margin-top: 6px; font-size: 15px; }
-.selecteurs { display: flex; flex-wrap: wrap; gap: 12px; }
+.selecteurs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
 .selecteurs > div { display: flex; flex-direction: column; gap: 6px; }
 .selecteurs label { font-size: 13px; font-weight: 600; color: var(--texte-secondaire); }
 .champ--selecteur { min-width: 280px; font-weight: 500; }

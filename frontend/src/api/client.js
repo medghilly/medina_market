@@ -1,4 +1,4 @@
-// Appel HTTP vers l'API Django. Les erreurs ont toujours la forme
+// Appel HTTP vers l'API FastAPI. Les erreurs ont toujours la forme
 // { erreur: { code, message, details } } (voir docs/API.md) et sont levées
 // sous forme d'ApiError, pour que chaque écran affiche le bon message
 // (400 champ invalide, 404 introuvable, 409 stock insuffisant, 500 serveur).
@@ -24,12 +24,17 @@ export function construireUrl(chemin, params) {
   return BASE + chemin + (chaine ? `?${chaine}` : '')
 }
 
-export async function requete(chemin, { methode = 'GET', params, corps } = {}) {
+// `jeton` : jeton du vendeur connecté, envoyé dans l'en-tête Authorization
+// (routes du tableau de bord).
+export async function requete(chemin, { methode = 'GET', params, corps, jeton } = {}) {
+  const entetes = {}
+  if (corps) entetes['Content-Type'] = 'application/json'
+  if (jeton) entetes.Authorization = `Bearer ${jeton}`
   let reponse
   try {
     reponse = await fetch(construireUrl(chemin, params), {
       method: methode,
-      headers: corps ? { 'Content-Type': 'application/json' } : undefined,
+      headers: entetes,
       body: corps ? JSON.stringify(corps) : undefined,
     })
   } catch {
